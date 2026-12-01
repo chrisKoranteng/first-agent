@@ -1,65 +1,55 @@
-# Gemini Function-Calling Agent
+# Upcode
 
-A Python-based AI chatbot powered by Google's Gemini API. The project combines a function-calling agent, a FastAPI backend, and a personal portfolio frontend.
+Upcode is a hobbyist-built AI assistant created by Chris. It uses Google's Gemini API and function calling to connect natural-language requests with a collection of Python utilities.
 
-## Project Overview
+## What it does
 
-This project demonstrates how an LLM can interact with predefined Python functions to perform tasks and return useful responses.
+- Answers general questions through the Gemini model.
+- Selects and runs relevant Python functions when a request calls for them.
+- Exposes the assistant through a FastAPI backend.
+- Provides a responsive web chat interface that can be installed as a Progressive Web App (PWA).
 
-The application has three main components:
-
-- **Gemini Agent:** Understands user requests and decides when to call available Python functions.
-- **FastAPI Backend:** Exposes the agent and individual functions through HTTP endpoints.
-- **Portfolio Frontend:** Provides a web interface where visitors can interact with the chatbot.
-
-## Project Structure
+## Project structure
 
 ```text
 first-agent/
-│
 ├── docs/
 │   ├── index.html
-│   ├── profile.png
-│   ├── gmail.svg
-│   ├── github.svg
-│   └── linkedin.svg
-│
-├── backend/
-│   ├── api.py
-│   ├── app.py
-│   ├── function_agent.py
-│   └── requirements.txt
-│
-├── .gitignore
-└── .env
+│   ├── manifest.webmanifest
+│   ├── sw.js
+│   ├── icons/
+│   └── profile.png and social icons
+└── backend/
+    ├── api.py
+    ├── app.py
+    ├── function_agent.py
+    └── requirements.txt
 ```
 
-## Available Python Functions
+## Available Python tools
 
-The agent has nine predefined functions:
+1. `alxValue()` — calculates an ASCII-based value and certification status.
+2. `bpeEncode()` — demonstrates a simplified Byte Pair Encoding process.
+3. `cipher()` — applies a letter-shifting cipher.
+4. `decipher()` — generates possible decoded messages for a range of shifts.
+5. `gridWalker()` — analyses movement through a two-dimensional grid.
+6. `isBalanced()` — checks whether brackets are correctly balanced.
+7. `scoreword()` — calculates a score based on word length and repeated letters.
+8. `sortAscending()` — sorts characters by Unicode value.
+9. `daysToDeadline()` — calculates the time remaining until a date.
 
-1. `alxValue()` – Calculates an ASCII-based value and certification status.
-2. `bpeEncode()` – Performs a simplified Byte Pair Encoding process.
-3. `cipher()` – Encodes messages using a letter-shifting technique.
-4. `decipher()` – Generates possible decoded messages.
-5. `gridWalker()` – Analyses movement through a grid.
-6. `isBalanced()` – Checks whether brackets are balanced.
-7. `scoreword()` – Calculates a score based on repeated and unique letters.
-8. `sortAscending()` – Sorts characters in ascending order.
-9. `daysToDeadline()` – Calculates the time remaining until a deadline.
+These are small demonstration utilities, not a claim that Upcode is a general-purpose coding or execution environment.
 
-## Technologies Used
+## Technology
 
 - Python
-- Google Gemini API
-- Google Gen AI SDK
-- FastAPI
-- Gradio
-- Pydantic
+- Google Gemini API and Google Gen AI SDK
+- FastAPI and Pydantic
+- Gradio (optional interface)
 - HTML, CSS and JavaScript
-- Git and GitHub
+- GitHub Pages and a service worker for the PWA
 
-## Running the Project Locally
+## Run locally
 
 ### 1. Clone the repository
 
@@ -68,59 +58,67 @@ git clone https://github.com/ckkoranteng16-spec/first-agent.git
 cd first-agent
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Create a virtual environment and install dependencies
 
 ```bash
 python -m venv .venv
 ```
 
-Windows:
+Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 3. Install dependencies
+Install the backend dependencies:
 
 ```bash
 pip install -r backend/requirements.txt
 ```
 
-### 4. Configure your API key
+### 3. Configure Gemini
 
-Create a `.env` file inside the `backend` folder:
+Create `backend/.env`:
 
 ```env
 GEMINI_API_KEY=your_api_key_here
 ```
 
-Never commit your API key to GitHub.
+Keep the API key private. Do not commit `.env` or expose the key in frontend JavaScript.
 
-### 5. Run the FastAPI backend
+### 4. Start the API
 
 ```bash
 cd backend
 uvicorn api:app --reload
 ```
 
-The API will be available at:
+The API runs locally at `http://127.0.0.1:8000`. Interactive API documentation is available at `http://127.0.0.1:8000/docs`.
 
-`http://127.0.0.1:8000`
-
-Interactive API documentation:
-
-`http://127.0.0.1:8000/docs`
-
-## API Endpoints
+## API endpoints
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/` | Check API status |
-| POST | `/chat` | Send a message to the Gemini agent |
-| POST | `/functions` | Execute a selected Python function |
+| GET | `/` | API health check |
+| POST | `/chat` | Send a message to Upcode |
+| POST | `/functions` | Execute one of the registered Python functions |
 
-### Example Chat Request
+Example request to `POST /chat`:
 
 ```json
 {
-  "message": "Encode HELLO using a shift of 3
+  "message": "Check whether these brackets are balanced: {[()]}"
+}
+```
+
+## Deployment
+
+- Frontend: [GitHub Pages](https://ckkoranteng16-spec.github.io/first-agent/)
+- Source code: [GitHub repository](https://github.com/ckkoranteng16-spec/first-agent)
+- Backend: hosted separately and accessed by the frontend through the `/chat` API endpoint.
+
+The frontend and backend are deployed independently. Changes under `docs/` require a frontend deployment; changes under `backend/` require a backend redeployment.
+
+## Notes
+
+Upcode is an ongoing learning project. The PWA shell can be opened after installation, but sending messages requires an internet connection and an available backend. The public demo should not be used to submit passwords, API keys, or other sensitive information.
