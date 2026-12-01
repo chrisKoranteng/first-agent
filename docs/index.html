@@ -26,46 +26,50 @@
             font-family: Arial, Helvetica, sans-serif;
 
             width: 100%;
-            max-width: 1200px;
             min-height: 100vh;
             min-height: 100dvh;
 
-            margin: 0 auto;
-            padding: 16px;
-
             display: flex;
             flex-direction: column;
-            align-items: stretch;
-            gap: 18px;
+            align-items: center;
+            justify-content: flex-start;
 
-            overflow-x: clip;
+            gap: 24px;
+            padding: 24px 16px;
+
+            overflow-x: hidden;
         }
 
-        /* Profile card */
+        /* Profile section */
         .profile-card {
             width: 100%;
+            max-width: 760px;
             min-width: 0;
-            padding: 28px 20px;
+
+            padding: 30px 24px;
 
             border: 3px solid limegreen;
             border-radius: 18px;
-            background-color: #fffaf2;
 
+            background-color: #fffaf2;
             text-align: center;
+
             box-shadow: 0 8px 25px rgba(0,0,0,0.1);
         }
 
         #pic {
-            width: 110px;
-            height: 110px;
+            width: 120px;
+            height: 120px;
+
             border-radius: 50%;
             object-fit: cover;
+
             border: 3px solid limegreen;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         h1 {
-            font-size: clamp(20px, 4vw, 25px);
+            font-size: clamp(21px, 3vw, 28px);
             margin-bottom: 10px;
             color: #263526;
             overflow-wrap: anywhere;
@@ -73,12 +77,12 @@
 
         .profession {
             color: #55734d;
-            margin-bottom: 22px;
+            margin-bottom: 25px;
         }
 
         .details {
             text-align: left;
-            line-height: 1.9;
+            line-height: 2;
             overflow-wrap: anywhere;
         }
 
@@ -91,12 +95,13 @@
             justify-content: center;
             flex-wrap: wrap;
             gap: 15px;
-            margin-top: 24px;
+            margin-top: 25px;
         }
 
         .iconBox {
             width: 46px;
             height: 46px;
+
             border: 1px solid #ccc;
             border-radius: 10px;
 
@@ -117,12 +122,13 @@
             height: 22px;
         }
 
-        /* Chat card */
+        /* Chat section */
         .chat-card {
             width: 100%;
+            max-width: 760px;
             min-width: 0;
 
-            padding: 20px 16px;
+            padding: 25px;
 
             background: #fffaf2;
             border: 2px solid limegreen;
@@ -135,17 +141,19 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
+
             margin-bottom: 16px;
         }
 
         .chat-card h2 {
             color: #263526;
-            font-size: clamp(20px, 4vw, 27px);
+            font-size: clamp(21px, 3vw, 28px);
         }
 
         /* PWA install button */
         #installButton {
-            padding: 10px 14px;
+            padding: 11px 16px;
+
             border: none;
             border-radius: 8px;
 
@@ -154,6 +162,7 @@
 
             font-weight: bold;
             font-size: 14px;
+
             cursor: pointer;
         }
 
@@ -162,31 +171,36 @@
         }
 
         #installStatus {
+            color: #55734d;
             font-size: 13px;
             line-height: 1.5;
-            color: #55734d;
             margin-bottom: 10px;
         }
 
         #chatBox {
-            height: clamp(280px, 50dvh, 520px);
-            min-width: 0;
+            width: 100%;
+            height: 420px;
+            max-height: 55dvh;
+            min-height: 280px;
 
             overflow-y: auto;
             overflow-x: hidden;
 
             padding: 12px;
+
             background: #f5eadb;
             border-radius: 10px;
+
             margin-bottom: 12px;
         }
 
         .message {
             padding: 10px;
             margin-bottom: 10px;
-            border-radius: 10px;
 
-            max-width: 90%;
+            border-radius: 10px;
+            max-width: 85%;
+
             overflow-wrap: anywhere;
             line-height: 1.5;
         }
@@ -214,6 +228,7 @@
         .bot-message pre {
             max-width: 100%;
             overflow-x: auto;
+
             padding: 10px;
             background: #f5eadb;
             border-radius: 8px;
@@ -223,7 +238,7 @@
             overflow-wrap: anywhere;
         }
 
-        /* Chat input */
+        /* Message input */
         .chat-input {
             display: flex;
             width: 100%;
@@ -236,6 +251,7 @@
             width: 0;
 
             padding: 12px;
+
             border: 1px solid #aaa;
             border-radius: 8px;
 
@@ -245,7 +261,8 @@
         #sendButton {
             flex-shrink: 0;
 
-            padding: 12px 18px;
+            padding: 12px 20px;
+
             border: none;
             border-radius: 8px;
 
@@ -260,19 +277,53 @@
             cursor: not-allowed;
         }
 
-        /* Very narrow phones */
-        @media (max-width: 380px) {
+        /* Small screens */
+        @media (max-width: 600px) {
             body {
-                padding: 10px;
-                gap: 12px;
+                padding: 16px 12px;
+                gap: 16px;
             }
 
             .profile-card {
-                padding: 22px 14px;
+                padding: 24px 18px;
             }
 
             .chat-card {
-                padding: 16px 12px;
+                padding: 18px 14px;
+            }
+
+            #pic {
+                width: 100px;
+                height: 100px;
+            }
+
+            #chatBox {
+                height: 45dvh;
+                min-height: 240px;
+                max-height: 420px;
+            }
+
+            .chat-input {
+                gap: 6px;
+            }
+
+            #sendButton {
+                padding: 12px 14px;
+            }
+        }
+
+        /* Very narrow screens */
+        @media (max-width: 380px) {
+            body {
+                padding: 12px 8px;
+            }
+
+            .profile-card {
+                padding: 20px 14px;
+            }
+
+            .chat-card {
+                padding: 15px 10px;
             }
 
             .chat-header {
@@ -281,29 +332,7 @@
             }
 
             #sendButton {
-                padding: 12px;
-            }
-        }
-
-        /* Desktop layout */
-        @media (min-width: 1000px) {
-            body {
-                flex-direction: row;
-                align-items: stretch;
-                justify-content: center;
-                padding: 25px;
-                gap: 24px;
-            }
-
-            .profile-card {
-                flex: 0 1 360px;
-                align-self: center;
-            }
-
-            .chat-card {
-                flex: 1 1 560px;
-                align-self: center;
-                padding: 25px;
+                padding: 12px 10px;
             }
         }
     </style>
@@ -377,11 +406,9 @@
         <p id="installStatus" aria-live="polite"></p>
 
         <div id="chatBox" aria-live="polite">
-
             <div class="message bot-message">
                 Hello! I'm Chris's AI assistant. How can I help?
             </div>
-
         </div>
 
         <div class="chat-input">
@@ -411,7 +438,7 @@
         const messageInput = document.getElementById("messageInput");
         const sendButton = document.getElementById("sendButton");
 
-        /* Chat messages */
+        /* Display messages */
         function addMessage(message, className) {
             const messageElement = document.createElement("div");
 
@@ -429,7 +456,7 @@
             chatBox.scrollTop = chatBox.scrollHeight;
         }
 
-        /* Send message to backend */
+        /* Communicate with backend */
         async function sendMessage() {
             const message = messageInput.value.trim();
 
@@ -502,17 +529,16 @@
 
                 const choice = await deferredPrompt.userChoice;
 
-                if (choice.outcome === "accepted") {
-                    installStatus.textContent = "Installation started.";
-                } else {
-                    installStatus.textContent = "Installation cancelled.";
-                }
+                installStatus.textContent =
+                    choice.outcome === "accepted"
+                        ? "Installation started."
+                        : "Installation cancelled.";
 
                 deferredPrompt = null;
 
             } else {
                 installStatus.textContent =
-                    "To install, open your browser menu and select 'Install app' or 'Add to Home Screen'.";
+                    "Open your browser menu and select 'Install app' or 'Add to Home Screen'.";
             }
         });
 
