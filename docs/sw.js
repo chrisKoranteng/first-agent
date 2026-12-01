@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "upcode-pwa-v2";
+const CACHE_NAME = "upcode-pwa-v3";
 
 const APP_SHELL = [
     "./",
@@ -28,7 +28,7 @@ self.addEventListener("activate", event => {
         caches.keys().then(cacheNames => {
             return Promise.all(
                 cacheNames
-                    .filter(name => name !== CACHE_NAME)
+                    .filter(name => name.startsWith("upcode-pwa-") && name !== CACHE_NAME)
                     .map(name => caches.delete(name))
             );
         }).then(() => self.clients.claim())
