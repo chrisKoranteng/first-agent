@@ -83,8 +83,11 @@ def test_alx_value_handles_empty_and_unicode_text():
 
 def test_bpe_encode_returns_tokens_and_merge_vocabulary():
     tokens, merges = agent.bpeEncode("ababab", 3)
-    assert tokens == ["<merge_0>", "<merge_0>", "<merge_0>"]
-    assert merges == {"<merge_0>": ("a", "b")}
+    assert tokens == ["<merge_1>", "<merge_0>"]
+    assert merges == {
+        "<merge_0>": ("a", "b"),
+        "<merge_1>": ("<merge_0>", "<merge_0>"),
+    }
 
 
 def test_bpe_encode_validates_steps():
