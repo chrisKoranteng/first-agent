@@ -23,7 +23,10 @@ first-agent/
     ├── api.py
     ├── app.py
     ├── function_agent.py
-    └── requirements.txt
+    ├── requirements.txt
+    ├── requirements-dev.txt
+    └── tests/
+        └── test_upcode.py
 ```
 
 ## Available Python tools
