@@ -418,6 +418,7 @@
                 id="messageInput"
                 placeholder="Type your message..."
                 autocomplete="off"
+                maxlength="4000"
                 aria-label="Your message"
             >
 
@@ -454,7 +455,11 @@
 
             messageElement.classList.add("message", className);
 
-            if (className === "bot-message") {
+            if (
+                className === "bot-message" &&
+                window.marked &&
+                window.DOMPurify
+            ) {
                 messageElement.innerHTML = DOMPurify.sanitize(
                     marked.parse(message)
                 );
@@ -493,21 +498,34 @@
                     }
                 );
 
-                if (!response.ok) {
-                    throw new Error("API request failed");
+                let data = null;
+                try {
+                    data = await response.json();
+                } catch {
+                    // The server may return a non-JSON error response.
                 }
 
-                const data = await response.json();
+                if (!response.ok) {
+                    const detail = typeof data?.detail === "string"
+                        ? data.detail
+                        : `The server returned HTTP ${response.status}.`;
+                    throw new Error(detail);
+                }
+
+                if (typeof data?.response !== "string") {
+                    throw new Error("The AI service returned an unexpected response.");
+                }
 
                 addMessage(data.response, "bot-message");
 
             } catch (error) {
                 console.error("Chat error:", error);
 
-                addMessage(
-                    "Sorry, I couldn't connect to the AI agent.",
-                    "bot-message"
-                );
+                const errorMessage = error instanceof TypeError
+                    ? "Couldn't reach Upcode. Check your connection and try again."
+                    : error.message || "Something went wrong. Please try again.";
+
+                addMessage(errorMessage, "bot-message");
 
             } finally {
                 sendButton.disabled = false;
@@ -528,6 +546,14 @@
         const installStatus = document.getElementById("installStatus");
 
         let deferredPrompt = null;
+
+        const isStandalone =
+            window.matchMedia("(display-mode: standalone)").matches ||
+            window.navigator.standalone === true;
+
+        if (isStandalone) {
+            installButton.hidden = true;
+        }
 
         window.addEventListener("beforeinstallprompt", (event) => {
             event.preventDefault();
