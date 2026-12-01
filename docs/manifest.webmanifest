@@ -1,9 +1,9 @@
 
 {
   "id": "/first-agent/",
-  "name": "Grodital AI Agent",
-  "short_name": "Grodital",
-  "description": "Your personal AI assistant.",
+  "name": "Upcode",
+  "short_name": "Upcode",
+  "description": "A hobbyist-built AI assistant by Chris.",
   "start_url": "/first-agent/",
   "scope": "/first-agent/",
   "display": "standalone",
