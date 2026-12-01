@@ -2,6 +2,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from typing import Any
+from typing import Optional
 
 from function_agent import (
     run,
@@ -41,6 +42,7 @@ function_map = {
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
+    session_id: Optional[str] = Field(default=None, min_length=8, max_length=80)
 
 
 class FunctionRequest(BaseModel):
@@ -60,7 +62,7 @@ def chat(request: ChatRequest):
         raise HTTPException(status_code=422, detail="Message cannot be empty.")
 
     try:
-        response = run(message)
+        response = run(message, session_id=request.session_id)
         return {"response": response}
     except Exception as error:
         raise HTTPException(
