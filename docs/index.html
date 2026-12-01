@@ -431,7 +431,7 @@
     </section>
 
     <!-- Markdown libraries -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
     <script>
@@ -441,13 +441,28 @@
 
         // Keep a separate conversation for each browser tab session.
         const sessionStorageKey = "upcode-session-id";
-        let sessionId = sessionStorage.getItem(sessionStorageKey);
+        let sessionId = null;
+
+        // Storage can be unavailable in private or restricted browser contexts.
+        try {
+            sessionId = sessionStorage.getItem(sessionStorageKey);
+        } catch (error) {
+            console.warn("Session storage is unavailable:", error);
+        }
+
         if (!sessionId) {
             sessionId = window.crypto?.randomUUID
                 ? window.crypto.randomUUID()
                 : "upcode-" + Date.now() + "-" + Math.random().toString(36).slice(2);
-            sessionStorage.setItem(sessionStorageKey, sessionId);
+
+            try {
+                sessionStorage.setItem(sessionStorageKey, sessionId);
+            } catch (error) {
+                console.warn("Could not persist the chat session:", error);
+            }
         }
+
+        const MAX_VISIBLE_MESSAGES = 100;
 
         /* Display messages */
         function addMessage(message, className) {
@@ -468,6 +483,12 @@
             }
 
             chatBox.appendChild(messageElement);
+
+            // Keep long-running chats from growing the page indefinitely.
+            while (chatBox.children.length > MAX_VISIBLE_MESSAGES) {
+                chatBox.firstElementChild?.remove();
+            }
+
             chatBox.scrollTop = chatBox.scrollHeight;
         }
 
