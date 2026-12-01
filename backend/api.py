@@ -13,8 +13,8 @@ from function_agent import run
 logger = logging.getLogger(__name__)
 
 # Per-client limits for the public chat endpoint.
-# SlowAPI uses in-memory storage by default, which is suitable for a
-# single-instance hobby deployment. Use shared Redis storage if scaling out.
+# SlowAPI uses in-memory storage by default, suitable for a single instance.
+# Use shared Redis storage if the backend is scaled across workers or instances.
 limiter = Limiter(key_func=get_remote_address)
 
 app = FastAPI(
@@ -49,7 +49,8 @@ def home():
 
 
 @app.post("/chat")
-@limiter.limit(["10/minute", "60/hour"])
+@limiter.limit("10/minute")
+@limiter.limit("60/hour")
 def chat(request: Request, payload: ChatRequest):
     message = payload.message.strip()
     if not message:
