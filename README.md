@@ -45,6 +45,7 @@ These are small demonstration utilities, not a claim that Upcode is a general-pu
 - Python
 - Google Gemini API and Google Gen AI SDK
 - FastAPI and Pydantic
+- SlowAPI for API rate limiting
 - Gradio (optional interface)
 - HTML, CSS and JavaScript
 - GitHub Pages and a service worker for the PWA
@@ -112,6 +113,12 @@ Example request to `POST /chat`:
 
 The API accepts messages up to 4,000 characters. Python tools are invoked internally by the Gemini agent; they are not exposed through a separate public execution endpoint.
 
+## Rate limiting
+
+The public `POST /chat` endpoint is limited per client IP to **10 requests per minute** and **60 requests per hour**. Requests that exceed either limit receive HTTP `429 Too Many Requests`. The health-check endpoint is not subject to this chat limit.
+
+SlowAPI currently uses in-memory storage. This is suitable for a single backend instance, but counters reset when the process restarts and are not shared between multiple workers or instances. A scaled deployment should use shared storage such as Redis. Correct client-IP detection also depends on the hosting proxy forwarding client information safely.
+
 ## Deployment
 
 - Frontend: [GitHub Pages](https://ckkoranteng16-spec.github.io/first-agent/)
@@ -124,4 +131,4 @@ Chat history is isolated by browser session and kept in backend memory. It is cl
 
 ## Notes
 
-Upcode is an ongoing learning project. The PWA shell can be opened after installation, but sending messages requires an internet connection and an available backend. The API is publicly reachable and does not currently implement user authentication or application-level rate limiting. Do not submit passwords, API keys, or other sensitive information. Configure hosting-level rate limits before sharing the demo widely.
+Upcode is an ongoing learning project. The PWA shell can be opened after installation, but sending messages requires an internet connection and an available backend. Rate limiting helps reduce accidental or excessive API usage, but it is not a substitute for authentication, abuse monitoring, or hosting-level protections. Do not submit passwords, API keys, or other sensitive information.
