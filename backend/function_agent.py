@@ -24,7 +24,7 @@ def alxValue(text: str) -> dict :
         text (str): Input text.
 
     Returns:
-        dict: Original text, ASCII sum, ALX value and certification status.
+        dict: Original text, Unicode code-point sum, ALX value and certification status.
     """
     asciisum = 0
 
@@ -88,7 +88,7 @@ def bpeEncode(text: str, steps: int) -> tuple[list[str], dict[str, tuple[str, st
     return tokens, merges
 
 
-def cipher(message :str , steps : int) -> list :
+def cipher(message: str, steps: int) -> str:
     """Encrypt a message using a Caesar-style letter shift.
 
     Args:
