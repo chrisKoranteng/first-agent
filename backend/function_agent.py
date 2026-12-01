@@ -45,70 +45,47 @@ def alxValue(text: str) -> dict :
     }
 
 
-def bpeEncode(text : str, steps: int)-> tuple :
-    """Encode text using a simplified Byte Pair Encoding approach.
+def bpeEncode(text: str, steps: int) -> tuple[list[str], dict[str, tuple[str, str]]]:
+    """Apply simplified BPE merges; return tokens and their merge vocabulary.
 
-    Args:
-        text (str): Text to encode.
-        steps (int): Maximum number of merging operations.
-
-    Returns:
-        tuple: Encoded text and a dictionary mapping tokens to pairs.
+    Generated tokens are separate list items, preventing collisions with input
+    characters, including uppercase letters.
     """
     from collections import Counter
-    from string import ascii_uppercase
 
-    # Return early if there are not enough characters to form a pair.
-    if len(text) < 2:
-        return text, {}
+    if isinstance(steps, bool) or not isinstance(steps, int):
+        raise ValueError("steps must be an integer")
 
-    # Use uppercase letters in reverse order as replacement tokens.
-    alphabet = reversed(ascii_uppercase)
-    swap = {}
+    tokens = list(text)
+    merges = {}
 
-    for step in range(steps):
-        if len(text) < 2:
+    for merge_index in range(min(max(steps, 0), max(len(tokens) - 1, 0))):
+        pairs = list(zip(tokens, tokens[1:]))
+        if not pairs:
             break
 
-        # Identify all adjacent character pairs.
-        pairs = [text[i:i+2] for i in range(len(text) - 1)]
-
-        # Count the frequency of each pair.
-        count = Counter(pairs)
-        totalCount = max(count.values())
-
-        # Stop when no pair occurs more than once.
-        if totalCount <= 1:
+        counts = Counter(pairs)
+        highest_count = max(counts.values())
+        if highest_count < 2:
             break
 
-        # Select the most frequent pair.
-        # The first occurrence breaks ties.
-        firstPair = next(
-            pair for pair in pairs if count[pair] == totalCount
-        )
+        pair = next(item for item in pairs if counts[item] == highest_count)
+        new_token = f"<merge_{merge_index}>"
+        merged = []
+        index = 0
 
-        # Assign a new token to the selected pair.
-        token = next(alphabet)
-
-        newText = []
-        i = 0
-
-        # Replace occurrences of the selected pair.
-        while i < len(text):
-            if i < len(text) - 1 and text[i:i+2] == firstPair:
-                newText.append(token)
-                i += 2
+        while index < len(tokens):
+            if index + 1 < len(tokens) and (tokens[index], tokens[index + 1]) == pair:
+                merged.append(new_token)
+                index += 2
             else:
-                newText.append(text[i])
-                i += 1
+                merged.append(tokens[index])
+                index += 1
 
-        # Update the encoded text.
-        text = "".join(newText)
+        merges[new_token] = pair
+        tokens = merged
 
-        # Store the token and the pair it represents.
-        swap[token] = firstPair
-
-    return text, swap
+    return tokens, merges
 
 
 def cipher(message :str , steps : int) -> list :
@@ -169,8 +146,8 @@ def decipher(message : str , steps : int) -> list:
                 deciphered.append(chr(codeNum))
 
             else:
-                # Preserve the original non-alphabetic handling.
-                deciphered.append(chr(256 - ord(char)))
+                # Preserve spaces, digits and punctuation.
+                deciphered.append(char)
 
         # Store each candidate message alongside its shift.
         results.append({
@@ -302,51 +279,9 @@ def scoreword(word:str) -> int:
     return points
 
 
-def sortAscending(text:str) ->str:
-    """Arrange characters in ascending Unicode order.
-
-    Args:
-        text (str): Input string.
-
-    Returns:
-        str: Characters arranged in ascending Unicode order.
-    """
-    characters = [i for i in text]
-    arranged = []
-    uniChar = []
-    newString = []
-
-    # Convert each character into its Unicode number.
-    for char in characters:
-        asciiNum = ord(char)
-        uniChar.append(asciiNum)
-
-    # Insert each Unicode number into its correct position.
-    for num in uniChar:
-        if not arranged:
-            arranged.append(num)
-
-        else:
-            inserted = False
-
-            for charPos in range(len(arranged)):
-                # Use less-than to maintain ascending order.
-                if num < arranged[charPos]:
-                    arranged.insert(charPos, num)
-                    inserted = True
-                    break
-
-            if not inserted:
-                arranged.append(num)
-
-    # Convert the sorted Unicode numbers back into characters.
-    for num in arranged:
-        new = chr(num)
-        newString.append(new)
-
-    newString = ''.join(newString)
-
-    return newString
+def sortAscending(text: str) -> str:
+    """Return characters in ascending Unicode code-point order."""
+    return "".join(sorted(text))
 
 
 def daysToDeadline(submission_day: str) ->dict:
@@ -420,9 +355,8 @@ agent_tools = [
     daysToDeadline
 ]
 
-## Keep conversation histories separate for each browser session.
-# The cache is intentionally bounded so an idle public demo cannot grow
-# its in-memory session store without limit.
+# Keep conversations separate and serialize turns within each browser session.
+# This bounded in-memory cache is suitable for a demo, not persistent storage.
 from collections import OrderedDict
 from threading import Lock
 from uuid import uuid4
@@ -452,25 +386,30 @@ def create_chat():
     )
 
 
-def get_chat(session_id):
-    """Return the chat for a session, creating it when necessary."""
+def get_chat_entry(session_id):
+    """Return a chat and its lock, creating one entry per session."""
     with session_lock:
-        chat = chat_sessions.get(session_id)
-        if chat is not None:
+        entry = chat_sessions.get(session_id)
+        if entry is not None:
             chat_sessions.move_to_end(session_id)
-            return chat
+            return entry
 
-        chat = create_chat()
-        chat_sessions[session_id] = chat
+        entry = (create_chat(), Lock())
+        chat_sessions[session_id] = entry
 
         while len(chat_sessions) > MAX_CHAT_SESSIONS:
             chat_sessions.popitem(last=False)
 
-        return chat
+        return entry
 
 
 def run(user_message, session_id=None):
-    """Send a message within one browser session's conversation."""
+    """Send a message in order within one browser session's conversation."""
     session_id = session_id or str(uuid4())
-    response = get_chat(session_id).send_message(user_message)
+    chat, chat_lock = get_chat_entry(session_id)
+
+    # Separate sessions can run concurrently; turns in one session stay ordered.
+    with chat_lock:
+        response = chat.send_message(user_message)
+
     return response.text or "I couldn't generate a response."
