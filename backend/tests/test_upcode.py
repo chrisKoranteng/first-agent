@@ -26,6 +26,8 @@ def test_health_endpoint(client):
     response = client.get("/")
     assert response.status_code == 200
     assert response.json() == {"message": "Upcode API is running!"}
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
+    assert response.headers["X-Frame-Options"] == "DENY"
 
 
 def test_chat_returns_agent_response(client):
@@ -35,6 +37,7 @@ def test_chat_returns_agent_response(client):
     )
     assert response.status_code == 200
     assert response.json() == {"response": "Echo: Hello Upcode"}
+    assert response.headers["Cache-Control"] == "no-store"
 
 
 @pytest.mark.parametrize(
@@ -44,6 +47,7 @@ def test_chat_returns_agent_response(client):
         {"message": ""},
         {"message": "x" * 4001},
         {"message": "Hello", "session_id": "tiny"},
+        {"message": "Hello", "unexpected": "field"},
     ],
 )
 def test_chat_rejects_invalid_payloads(client, payload):
@@ -93,6 +97,12 @@ def test_bpe_encode_returns_tokens_and_merge_vocabulary():
 def test_bpe_encode_validates_steps():
     with pytest.raises(ValueError):
         agent.bpeEncode("aaaa", 2.5)
+
+
+def test_decipher_caps_work_at_26_shifts():
+    assert len(agent.decipher("abc", 10_000)) == 26
+    with pytest.raises(ValueError):
+        agent.decipher("abc", 1.5)
 
 
 def test_cipher_and_decipher_preserve_punctuation():
