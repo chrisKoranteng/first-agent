@@ -7,6 +7,26 @@
     <title>Agent</title>
 
     <style>
+        .bot-message p {
+    margin-bottom: 8px;
+}
+
+.bot-message ul,
+.bot-message ol {
+    padding-left: 22px;
+    margin: 8px 0;
+}
+
+.bot-message pre {
+    overflow-x: auto;
+    padding: 10px;
+    background: #f5eadb;
+    border-radius: 8px;
+}
+
+.bot-message code {
+    overflow-wrap: anywhere;
+}
         * {
             box-sizing: border-box;
             margin: 0;
@@ -241,6 +261,8 @@
     </div>
 
 </section>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script>
 const chatBox = document.getElementById("chatBox");
 const messageInput = document.getElementById("messageInput");
@@ -250,7 +272,7 @@ function addMessage(message, className) {
     const messageElement = document.createElement("div");
 
     messageElement.classList.add("message", className);
-    messageElement.textContent = message;
+    messageElement.innerHTML = marked.parse(message);
 
     chatBox.appendChild(messageElement);
     chatBox.scrollTop = chatBox.scrollHeight;
