@@ -14,7 +14,7 @@ if not api_key:
 # Create the Gemini client
 client = genai.Client(api_key=api_key)
 
-MODEL = "gemini-3.8-flash"
+MODEL = "gemini-3.5-flash-lite"
 
 
 def alxValue(text: str) -> dict :
