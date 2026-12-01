@@ -28,8 +28,8 @@ first-agent/
 
 ## Available Python tools
 
-1. `alxValue()` — calculates an ASCII-based value and certification status.
-2. `bpeEncode()` — demonstrates a simplified Byte Pair Encoding process.
+1. `alxValue()` — calculates a character-code sum and certification status.
+2. `bpeEncode()` — demonstrates simplified Byte Pair Encoding and returns a token list plus its merge vocabulary.
 3. `cipher()` — applies a letter-shifting cipher.
 4. `decipher()` — generates possible decoded messages for a range of shifts.
 5. `gridWalker()` — analyses movement through a two-dimensional grid.
@@ -101,7 +101,6 @@ The API runs locally at `http://127.0.0.1:8000`. Interactive API documentation i
 |---|---|---|
 | GET | `/` | API health check |
 | POST | `/chat` | Send a message to Upcode |
-| POST | `/functions` | Execute one of the registered Python functions |
 
 Example request to `POST /chat`:
 
@@ -111,14 +110,18 @@ Example request to `POST /chat`:
 }
 ```
 
+The API accepts messages up to 4,000 characters. Python tools are invoked internally by the Gemini agent; they are not exposed through a separate public execution endpoint.
+
 ## Deployment
 
 - Frontend: [GitHub Pages](https://ckkoranteng16-spec.github.io/first-agent/)
 - Source code: [GitHub repository](https://github.com/ckkoranteng16-spec/first-agent)
 - Backend: hosted separately and accessed by the frontend through the `/chat` API endpoint.
 
-The frontend and backend are deployed independently. Changes under `docs/` require a frontend deployment; changes under `backend/` require a backend redeployment.\n\nChat history is isolated by browser session and kept in backend memory. It is cleared when the backend restarts, and the in-memory session cache is bounded to 100 sessions.
+The frontend and backend are deployed independently. Changes under `docs/` require a frontend deployment; changes under `backend/` require a backend redeployment.
+
+Chat history is isolated by browser session and kept in backend memory. It is cleared when the backend restarts, and the in-memory session cache is bounded to 100 sessions. Turns within one session are processed sequentially.
 
 ## Notes
 
-Upcode is an ongoing learning project. The PWA shell can be opened after installation, but sending messages requires an internet connection and an available backend. The public demo should not be used to submit passwords, API keys, or other sensitive information.
+Upcode is an ongoing learning project. The PWA shell can be opened after installation, but sending messages requires an internet connection and an available backend. The API is publicly reachable and does not currently implement user authentication or application-level rate limiting. Do not submit passwords, API keys, or other sensitive information. Configure hosting-level rate limits before sharing the demo widely.
