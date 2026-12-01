@@ -82,13 +82,13 @@ pip install -r backend/requirements.txt
 
 ### 3. Configure Gemini
 
-Create `backend/.env`:
+Copy `backend/.env.example` to `backend/.env` and replace the placeholder with your own Gemini API key:
 
 ```env
 GEMINI_API_KEY=your_api_key_here
 ```
 
-Keep the API key private. Do not commit `.env` or expose the key in frontend JavaScript.
+The backend loads this file from its own directory, or reads `GEMINI_API_KEY` injected by the hosting environment. In production, set `GEMINI_API_KEY` in the EthioDeploy service's Environment Variables/Secrets settings and do not upload a `.env` file. Keep the key out of frontend JavaScript, Git commits, screenshots, logs, and error messages. If a key has ever been exposed, revoke it in Google AI Studio and create a replacement before updating the hosting secret.
 
 ### 4. Start the API
 
@@ -127,7 +127,7 @@ Example request to `POST /chat`:
 }
 ```
 
-The API accepts messages up to 4,000 characters. Python tools are invoked internally by the Gemini agent; they are not exposed through a separate public execution endpoint.
+The API rejects unexpected request fields, adds browser security headers, and marks chat responses as non-cacheable. The API accepts messages up to 4,000 characters. Python tools are invoked internally by the Gemini agent; they are not exposed through a separate public execution endpoint.
 
 ## Rate limiting
 
@@ -137,7 +137,7 @@ SlowAPI currently uses in-memory storage. This is suitable for a single backend 
 
 ## AI-assisted hardening
 
-The security and reliability hardening of this project was carried out with AI assistance. This included reviewing and improving request validation, CORS configuration, error handling, API rate limiting, and other backend/frontend safeguards. The project owner directed the changes and remains responsible for reviewing, testing, and maintaining the implementation. AI assistance does not imply that the application has undergone a professional security audit.
+The security and reliability hardening of this project was carried out with AI assistance. This included reviewing and improving request validation, CORS configuration, error handling, API rate limiting, response security headers, secret-handling guidance, bounded utility execution, and other backend/frontend safeguards. The project owner directed the changes and remains responsible for reviewing, testing, and maintaining the implementation. AI assistance does not imply that the application has undergone a professional security audit.
 
 ## Deployment
 
