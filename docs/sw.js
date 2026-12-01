@@ -71,9 +71,14 @@ self.addEventListener("fetch", event => {
             const networkUpdate = fetch(request).then(response => {
                 if (response && response.ok && response.type === "basic") {
                     const copy = response.clone();
-                    caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+                    caches.open(CACHE_NAME)
+                        .then(cache => cache.put(request, copy))
+                        .catch(error => console.warn("Cache update failed:", error));
                 }
                 return response;
+            }).catch(error => {
+                if (cachedResponse) return cachedResponse;
+                throw error;
             });
 
             return cachedResponse || networkUpdate;
