@@ -103,7 +103,7 @@ The backend includes regression tests for API validation, generic error response
 Run them from the repository root after installing the backend requirements:
 
 ```bash
-pip install -r backend/requirements.txt
+pip install -r backend/requirements-dev.txt
 pytest backend/tests
 ```
 
