@@ -1,6 +1,6 @@
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Any
 
 from function_agent import (
@@ -16,7 +16,7 @@ from function_agent import (
     daysToDeadline
 )
 
-app = FastAPI(title="My Gemini Agent API")
+app = FastAPI(title="Upcode API", description="API for the Upcode hobbyist AI assistant.")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -40,7 +40,7 @@ function_map = {
 
 
 class ChatRequest(BaseModel):
-    message: str
+    message: str = Field(min_length=1, max_length=4000)
 
 
 class FunctionRequest(BaseModel):
@@ -50,13 +50,23 @@ class FunctionRequest(BaseModel):
 
 @app.get("/")
 def home():
-    return {"message": "Gemini Agent API is running!"}
+    return {"message": "Upcode API is running!"}
 
 
 @app.post("/chat")
 def chat(request: ChatRequest):
-    response = run(request.message)
-    return {"response": response}
+    message = request.message.strip()
+    if not message:
+        raise HTTPException(status_code=422, detail="Message cannot be empty.")
+
+    try:
+        response = run(message)
+        return {"response": response}
+    except Exception as error:
+        raise HTTPException(
+            status_code=502,
+            detail="Upcode could not reach the AI service. Please try again."
+        ) from error
 
 
 @app.post("/functions")
