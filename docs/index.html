@@ -438,6 +438,16 @@
         const messageInput = document.getElementById("messageInput");
         const sendButton = document.getElementById("sendButton");
 
+        // Keep a separate conversation for each browser tab session.
+        const sessionStorageKey = "upcode-session-id";
+        let sessionId = sessionStorage.getItem(sessionStorageKey);
+        if (!sessionId) {
+            sessionId = window.crypto?.randomUUID
+                ? window.crypto.randomUUID()
+                : "upcode-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+            sessionStorage.setItem(sessionStorageKey, sessionId);
+        }
+
         /* Display messages */
         function addMessage(message, className) {
             const messageElement = document.createElement("div");
@@ -477,7 +487,8 @@
                             "Content-Type": "application/json"
                         },
                         body: JSON.stringify({
-                            message: message
+                            message: message,
+                            session_id: sessionId
                         })
                     }
                 );
@@ -537,8 +548,10 @@
                 deferredPrompt = null;
 
             } else {
-                installStatus.textContent =
-                    "Open your browser menu and select 'Install app' or 'Add to Home Screen'.";
+                const isAppleMobile = /iphone|ipad|ipod/i.test(navigator.userAgent);
+                installStatus.textContent = isAppleMobile
+                    ? "On your iPhone or iPad, tap Share, then choose 'Add to Home Screen'."
+                    : "Open your browser menu and select 'Install app' or 'Add to Home Screen'.";
             }
         });
 
