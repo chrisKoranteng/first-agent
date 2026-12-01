@@ -1,18 +1,28 @@
 import logging
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.util import get_remote_address
 
 from function_agent import run
 
 logger = logging.getLogger(__name__)
 
+# Per-client limits for the public chat endpoint.
+# SlowAPI uses in-memory storage by default, which is suitable for a
+# single-instance hobby deployment. Use shared Redis storage if scaling out.
+limiter = Limiter(key_func=get_remote_address)
+
 app = FastAPI(
     title="Upcode API",
     description="API for the Upcode hobbyist AI assistant."
 )
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 app.add_middleware(
     CORSMiddleware,
@@ -39,13 +49,14 @@ def home():
 
 
 @app.post("/chat")
-def chat(request: ChatRequest):
-    message = request.message.strip()
+@limiter.limit(["10/minute", "60/hour"])
+def chat(request: Request, payload: ChatRequest):
+    message = payload.message.strip()
     if not message:
         raise HTTPException(status_code=422, detail="Message cannot be empty.")
 
     try:
-        response = run(message, session_id=request.session_id)
+        response = run(message, session_id=payload.session_id)
         return {"response": response}
     except Exception:
         logger.exception("Upcode failed to process a chat request.")
