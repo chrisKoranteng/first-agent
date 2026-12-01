@@ -117,7 +117,7 @@ Example request to `POST /chat`:
 - Source code: [GitHub repository](https://github.com/ckkoranteng16-spec/first-agent)
 - Backend: hosted separately and accessed by the frontend through the `/chat` API endpoint.
 
-The frontend and backend are deployed independently. Changes under `docs/` require a frontend deployment; changes under `backend/` require a backend redeployment.
+The frontend and backend are deployed independently. Changes under `docs/` require a frontend deployment; changes under `backend/` require a backend redeployment.\n\nChat history is isolated by browser session and kept in backend memory. It is cleared when the backend restarts, and the in-memory session cache is bounded to 100 sessions.
 
 ## Notes
 
