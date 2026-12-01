@@ -386,30 +386,46 @@ def create_chat():
     )
 
 
+def trim_chat_sessions():
+    """Evict least-recently-used sessions only when they are not active."""
+    for key, entry in list(chat_sessions.items()):
+        if len(chat_sessions) <= MAX_CHAT_SESSIONS:
+            break
+        if entry["active"] == 0:
+            chat_sessions.pop(key, None)
+
+
 def get_chat_entry(session_id):
-    """Return a chat and its lock, creating one entry per session."""
+    """Acquire a session entry reference and mark it active."""
     with session_lock:
         entry = chat_sessions.get(session_id)
-        if entry is not None:
-            chat_sessions.move_to_end(session_id)
-            return entry
 
-        entry = (create_chat(), Lock())
-        chat_sessions[session_id] = entry
+        if entry is None:
+            entry = {
+                "chat": create_chat(),
+                "lock": Lock(),
+                "active": 0,
+            }
+            chat_sessions[session_id] = entry
 
-        while len(chat_sessions) > MAX_CHAT_SESSIONS:
-            chat_sessions.popitem(last=False)
-
+        entry["active"] += 1
+        chat_sessions.move_to_end(session_id)
+        trim_chat_sessions()
         return entry
 
 
 def run(user_message, session_id=None):
     """Send a message in order within one browser session's conversation."""
     session_id = session_id or str(uuid4())
-    chat, chat_lock = get_chat_entry(session_id)
+    entry = get_chat_entry(session_id)
 
-    # Separate sessions can run concurrently; turns in one session stay ordered.
-    with chat_lock:
-        response = chat.send_message(user_message)
+    try:
+        # Separate sessions can run concurrently; turns in one session stay ordered.
+        with entry["lock"]:
+            response = entry["chat"].send_message(user_message)
 
-    return response.text or "I couldn't generate a response."
+        return response.text or "I couldn't generate a response."
+    finally:
+        with session_lock:
+            entry["active"] -= 1
+            trim_chat_sessions()
