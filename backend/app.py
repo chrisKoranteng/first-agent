@@ -8,8 +8,8 @@ def chat(message,history):
 
 demo=gr.ChatInterface(
     fn=chat,
-    title="My first agent",
-    description="Chat with my AI assistant."
+    title="Upcode",
+    description="A hobbyist-built AI assistant by Chris."
 )
 
 demo.launch(share=True)#(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 10000)))
