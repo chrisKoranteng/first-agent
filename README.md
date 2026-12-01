@@ -96,6 +96,19 @@ uvicorn api:app --reload
 
 The API runs locally at `http://127.0.0.1:8000`. Interactive API documentation is available at `http://127.0.0.1:8000/docs`.
 
+## Automated tests
+
+The backend includes regression tests for API validation, generic error responses, rate limiting, chat-session eviction, and the Python utility functions.
+
+Run them from the repository root after installing the backend requirements:
+
+```bash
+pip install -r backend/requirements.txt
+pytest backend/tests
+```
+
+The API tests mock the Gemini call, so they do not send requests to Google's service or require a billable API call. The test suite checks application behavior locally; it does not replace a hosted deployment test or a professional security review.
+
 ## API endpoints
 
 | Method | Endpoint | Purpose |
