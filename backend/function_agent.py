@@ -1,12 +1,15 @@
 
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-load_dotenv()
+load_dotenv(Path(__file__).resolve().with_name(".env"))
 
-api_key = os.getenv("GEMINI_API_KEY")
+# Read the Gemini key only from the backend environment or backend/.env.
+# Never place it in frontend code, source control, or client-visible responses.
+api_key = os.getenv("GEMINI_API_KEY", "").strip()
 
 if not api_key:
     raise ValueError("GEMINI_API_KEY is missing")
@@ -130,6 +133,11 @@ def decipher(message : str , steps : int) -> list:
     Returns:
         list: Possible decoded messages with their shift values.
     """
+    if isinstance(steps, bool) or not isinstance(steps, int):
+        raise ValueError("steps must be an integer")
+
+    # A Caesar cipher has only 26 distinct shifts; cap work and output size.
+    steps = min(max(steps, 0), 26)
     results = []
 
     # Try each possible shift from 1 to the specified limit.
