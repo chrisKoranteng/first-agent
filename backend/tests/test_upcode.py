@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 # Make backend modules importable when pytest is run from the repository root.
-BACKEND_DIR = Path(__file__).resolve().parents[1] / "backend"
+BACKEND_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_DIR))
 os.environ.setdefault("GEMINI_API_KEY", "test-key")
 
