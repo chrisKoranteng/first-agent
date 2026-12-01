@@ -119,6 +119,10 @@ The public `POST /chat` endpoint is limited per client IP to **10 requests per m
 
 SlowAPI currently uses in-memory storage. This is suitable for a single backend instance, but counters reset when the process restarts and are not shared between multiple workers or instances. A scaled deployment should use shared storage such as Redis. Correct client-IP detection also depends on the hosting proxy forwarding client information safely.
 
+## AI-assisted hardening
+
+The security and reliability hardening of this project was carried out with AI assistance. This included reviewing and improving request validation, CORS configuration, error handling, API rate limiting, and other backend/frontend safeguards. The project owner directed the changes and remains responsible for reviewing, testing, and maintaining the implementation. AI assistance does not imply that the application has undergone a professional security audit.
+
 ## Deployment
 
 - Frontend: [GitHub Pages](https://ckkoranteng16-spec.github.io/first-agent/)
