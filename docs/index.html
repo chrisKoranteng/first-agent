@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me | Chris Koranteng</title>
+    <title>Agent</title>
 
     <style>
         * {
@@ -268,7 +268,7 @@ async function sendMessage() {
     sendButton.textContent = "Sending...";
 
     try {
-        const response = await fetch("http://127.0.0.1:8000/chat", {
+        const response = await fetch("https://first-agent.ethiodeploy.app/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
