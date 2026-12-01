@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "grodital-pwa-v1";
+const CACHE_NAME = "upcode-pwa-v2";
 
 const APP_SHELL = [
     "./",
@@ -8,7 +8,9 @@ const APP_SHELL = [
     "./profile.png",
     "./gmail.svg",
     "./github.svg",
-    "./linkedin.svg"
+    "./linkedin.svg",
+    "./icons/icon-192.png",
+    "./icons/icon-512.png"
 ];
 
 // Install service worker and cache the app shell
