@@ -4,29 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agent</title>
+
+    <title>Upcode — Personal AI Assistant</title>
+
+    <!-- PWA metadata -->
+    <meta name="theme-color" content="#ffe4c4">
+    <meta name="description" content="Upcode is a hobbyist-built AI assistant by Chris.">
+
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=1">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="manifest" href="./manifest.webmanifest">
 
     <style>
-        .bot-message p {
-    margin-bottom: 8px;
-}
-
-.bot-message ul,
-.bot-message ol {
-    padding-left: 22px;
-    margin: 8px 0;
-}
-
-.bot-message pre {
-    overflow-x: auto;
-    padding: 10px;
-    background: #f5eadb;
-    border-radius: 8px;
-}
-
-.bot-message code {
-    overflow-wrap: anywhere;
-}
         * {
             box-sizing: border-box;
             margin: 0;
@@ -36,37 +25,55 @@
         body {
             background-color: bisque;
             font-family: Arial, Helvetica, sans-serif;
+
+            width: 100%;
             min-height: 100vh;
+            min-height: 100dvh;
+
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 25px;
+            justify-content: flex-start;
+
+            gap: 24px;
+            padding: 24px 16px;
+
+            overflow-x: hidden;
         }
 
+        /* Profile section */
         .profile-card {
             width: 100%;
-            max-width: 550px;
-            padding: 35px;
-            border: 3px outset limegreen;
+            max-width: 760px;
+            min-width: 0;
+
+            padding: 30px 24px;
+
+            border: 3px solid limegreen;
             border-radius: 18px;
+
             background-color: #fffaf2;
             text-align: center;
+
             box-shadow: 0 8px 25px rgba(0,0,0,0.1);
         }
 
         #pic {
             width: 120px;
             height: 120px;
+
             border-radius: 50%;
             object-fit: cover;
+
             border: 3px solid limegreen;
             margin-bottom: 20px;
         }
 
         h1 {
-            font-size: 25px;
+            font-size: clamp(21px, 3vw, 28px);
             margin-bottom: 10px;
             color: #263526;
+            overflow-wrap: anywhere;
         }
 
         .profession {
@@ -87,6 +94,7 @@
         #buttons {
             display: flex;
             justify-content: center;
+            flex-wrap: wrap;
             gap: 15px;
             margin-top: 25px;
         }
@@ -94,11 +102,14 @@
         .iconBox {
             width: 46px;
             height: 46px;
+
             border: 1px solid #ccc;
             border-radius: 10px;
+
             display: flex;
             align-items: center;
             justify-content: center;
+
             transition: 0.2s;
         }
 
@@ -112,96 +123,234 @@
             height: 22px;
         }
 
-        @media (max-width: 480px) {
-            .profile-card {
-                padding: 25px 20px;
+        /* Chat section */
+        .chat-card {
+            width: 100%;
+            max-width: 760px;
+            min-width: 0;
+
+            padding: 25px;
+
+            background: #fffaf2;
+            border: 2px solid limegreen;
+            border-radius: 18px;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+
+            margin-bottom: 16px;
+        }
+
+        .chat-card h2 {
+            color: #263526;
+            font-size: clamp(21px, 3vw, 28px);
+        }
+
+        /* PWA install button */
+        #installButton {
+            padding: 11px 16px;
+
+            border: none;
+            border-radius: 8px;
+
+            background: limegreen;
+            color: #102010;
+
+            font-weight: bold;
+            font-size: 14px;
+
+            cursor: pointer;
+        }
+
+        #installButton:hover {
+            background: #25b825;
+        }
+
+        #installStatus {
+            color: #55734d;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        #chatBox {
+            width: 100%;
+            height: 420px;
+            max-height: 55dvh;
+            min-height: 280px;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+
+            padding: 12px;
+
+            background: #f5eadb;
+            border-radius: 10px;
+
+            margin-bottom: 12px;
+        }
+
+        .message {
+            padding: 10px;
+            margin-bottom: 10px;
+
+            border-radius: 10px;
+            max-width: 85%;
+
+            overflow-wrap: anywhere;
+            line-height: 1.5;
+        }
+
+        .user-message {
+            background: #d5f5d5;
+            margin-left: auto;
+        }
+
+        .bot-message {
+            background: white;
+            margin-right: auto;
+        }
+
+        .bot-message p {
+            margin-bottom: 8px;
+        }
+
+        .bot-message ul,
+        .bot-message ol {
+            padding-left: 22px;
+            margin: 8px 0;
+        }
+
+        .bot-message pre {
+            max-width: 100%;
+            overflow-x: auto;
+
+            padding: 10px;
+            background: #f5eadb;
+            border-radius: 8px;
+        }
+
+        .bot-message code {
+            overflow-wrap: anywhere;
+        }
+
+        /* Message input */
+        .chat-input {
+            display: flex;
+            width: 100%;
+            gap: 8px;
+        }
+
+        #messageInput {
+            flex: 1;
+            min-width: 0;
+            width: 0;
+
+            padding: 12px;
+
+            border: 1px solid #aaa;
+            border-radius: 8px;
+
+            font-size: 16px;
+        }
+
+        #sendButton {
+            flex-shrink: 0;
+
+            padding: 12px 20px;
+
+            border: none;
+            border-radius: 8px;
+
+            background: limegreen;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        #sendButton:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Small screens */
+        @media (max-width: 600px) {
+            body {
+                padding: 16px 12px;
+                gap: 16px;
             }
 
-            h1 {
-                font-size: 21px;
+            .profile-card {
+                padding: 24px 18px;
+            }
+
+            .chat-card {
+                padding: 18px 14px;
+            }
+
+            #pic {
+                width: 100px;
+                height: 100px;
+            }
+
+            #chatBox {
+                height: 45dvh;
+                min-height: 240px;
+                max-height: 420px;
+            }
+
+            .chat-input {
+                gap: 6px;
+            }
+
+            #sendButton {
+                padding: 12px 14px;
             }
         }
-        
-.chat-card {
-    width: 100%;
-    max-width: 550px;
-    margin-top: 25px;
-    padding: 25px;
-    background: #fffaf2;
-    border: 2px solid limegreen;
-    border-radius: 18px;
-}
 
-.chat-card h2 {
-    text-align: center;
-    margin-bottom: 15px;
-    color: #263526;
-}
+        /* Very narrow screens */
+        @media (max-width: 380px) {
+            body {
+                padding: 12px 8px;
+            }
 
-#chatBox {
-    height: 300px;
-    overflow-y: auto;
-    padding: 12px;
-    background: #f5eadb;
-    border-radius: 10px;
-    margin-bottom: 12px;
-}
+            .profile-card {
+                padding: 20px 14px;
+            }
 
-.message {
-    padding: 10px;
-    margin-bottom: 10px;
-    border-radius: 10px;
-    max-width: 85%;
-    overflow-wrap: anywhere;
-}
+            .chat-card {
+                padding: 15px 10px;
+            }
 
-.user-message {
-    background: #d5f5d5;
-    margin-left: auto;
-}
+            .chat-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
 
-.bot-message {
-    background: white;
-    margin-right: auto;
-}
-
-.chat-input {
-    display: flex;
-    gap: 8px;
-}
-
-#messageInput {
-    flex: 1;
-    min-width: 0;
-    padding: 12px;
-    border: 1px solid #aaa;
-    border-radius: 8px;
-}
-
-#sendButton {
-    padding: 12px 18px;
-    border: none;
-    border-radius: 8px;
-    background: limegreen;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-#sendButton:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
+            #sendButton {
+                padding: 12px 10px;
+            }
+        }
     </style>
 </head>
 
 <body>
 
+    <!-- Profile -->
     <main class="profile-card">
 
-        <img id="pic" src="profile.png" alt="Chris's profile picture">
+        <img
+            id="pic"
+            src="profile.png"
+            alt="Chris's profile picture"
+        >
 
-        <h1>Creator:Chris Bram Kweku Koranteng</h1>
+        <h1>Creator: Chris Bram Kweku Koranteng</h1>
 
         <p class="profession">Computer Science Student</p>
 
@@ -212,25 +361,31 @@
 
         <div id="buttons">
 
-            <a class="iconBox"
-               href="mailto:ckkoranteng16@gmail.com"
-               aria-label="Email me">
+            <a
+                class="iconBox"
+                href="mailto:ckkoranteng16@gmail.com"
+                aria-label="Email me"
+            >
                 <img src="gmail.svg" alt="">
             </a>
 
-            <a class="iconBox"
-               href="https://github.com/ckkoranteng16-spec"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="GitHub">
+            <a
+                class="iconBox"
+                href="https://github.com/ckkoranteng16-spec"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+            >
                 <img src="github.svg" alt="">
             </a>
 
-            <a class="iconBox"
-               href="https://www.linkedin.com/in/chris-bram-k-5343683b8/"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="LinkedIn">
+            <a
+                class="iconBox"
+                href="https://www.linkedin.com/in/chris-bram-k-5343683b8/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+            >
                 <img src="linkedin.svg" alt="">
             </a>
 
@@ -238,93 +393,234 @@
 
     </main>
 
-<section class="chat-card">
+    <!-- Chat -->
+    <section class="chat-card">
 
-    <h2>Chat with My AI Agent</h2>
+        <div class="chat-header">
+            <h2>Chat with Upcode</h2>
 
-    <div id="chatBox" aria-live="polite">
-        <div class="message bot-message">
-            Hello! I'm Chris's AI assistant. How can I help?
+            <button id="installButton" type="button">
+                Install Upcode
+            </button>
         </div>
-    </div>
 
-    <div class="chat-input">
-        <input
-            type="text"
-            id="messageInput"
-            placeholder="Type your message..."
-        >
+        <p id="installStatus" aria-live="polite"></p>
 
-        <button id="sendButton" type="button">
-            Send
-        </button>
-    </div>
+        <div id="chatBox" aria-live="polite">
+            <div class="message bot-message">
+                Hello! I'm Upcode, Chris's AI assistant. How can I help?
+            </div>
+        </div>
 
-</section>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
-<script>
-const chatBox = document.getElementById("chatBox");
-const messageInput = document.getElementById("messageInput");
-const sendButton = document.getElementById("sendButton");
+        <div class="chat-input">
 
-function addMessage(message, className) {
-    const messageElement = document.createElement("div");
+            <input
+                type="text"
+                id="messageInput"
+                placeholder="Type your message..."
+                autocomplete="off"
+                maxlength="4000"
+                aria-label="Your message"
+            >
 
-    messageElement.classList.add("message", className);
-    messageElement.innerHTML = marked.parse(message);
+            <button id="sendButton" type="button">
+                Send
+            </button>
 
-    chatBox.appendChild(messageElement);
-    chatBox.scrollTop = chatBox.scrollHeight;
-}
+        </div>
 
-async function sendMessage() {
-    const message = messageInput.value.trim();
+    </section>
 
-    if (!message || sendButton.disabled) return;
+    <!-- Markdown libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
-    addMessage(message, "user-message");
+    <script>
+        const chatBox = document.getElementById("chatBox");
+        const messageInput = document.getElementById("messageInput");
+        const sendButton = document.getElementById("sendButton");
 
-    messageInput.value = "";
-    sendButton.disabled = true;
-    sendButton.textContent = "Sending...";
+        // Keep a separate conversation for each browser tab session.
+        const sessionStorageKey = "upcode-session-id";
+        let sessionId = null;
 
-    try {
-        const response = await fetch("https://first-agent.ethiodeploy.app/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ message: message })
-        });
-
-        if (!response.ok) {
-            throw new Error("API request failed");
+        // Storage can be unavailable in private or restricted browser contexts.
+        try {
+            sessionId = sessionStorage.getItem(sessionStorageKey);
+        } catch (error) {
+            console.warn("Session storage is unavailable:", error);
         }
 
-        const data = await response.json();
+        if (!sessionId) {
+            sessionId = window.crypto?.randomUUID
+                ? window.crypto.randomUUID()
+                : "upcode-" + Date.now() + "-" + Math.random().toString(36).slice(2);
 
-        addMessage(data.response, "bot-message");
+            try {
+                sessionStorage.setItem(sessionStorageKey, sessionId);
+            } catch (error) {
+                console.warn("Could not persist the chat session:", error);
+            }
+        }
 
-    } catch (error) {
-        addMessage(
-            "Sorry, I couldn't connect to the AI agent.",
-            "bot-message"
-        );
-    } finally {
-        sendButton.disabled = false;
-        sendButton.textContent = "Send";
-        messageInput.focus();
-    }
-}
+        const MAX_VISIBLE_MESSAGES = 100;
 
-sendButton.addEventListener("click", sendMessage);
+        /* Display messages */
+        function addMessage(message, className) {
+            const messageElement = document.createElement("div");
 
-messageInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-        sendMessage();
-    }
-});
-</script>
+            messageElement.classList.add("message", className);
+
+            if (
+                className === "bot-message" &&
+                window.marked &&
+                window.DOMPurify
+            ) {
+                messageElement.innerHTML = DOMPurify.sanitize(
+                    marked.parse(message)
+                );
+            } else {
+                messageElement.textContent = message;
+            }
+
+            chatBox.appendChild(messageElement);
+
+            // Keep long-running chats from growing the page indefinitely.
+            while (chatBox.children.length > MAX_VISIBLE_MESSAGES) {
+                chatBox.firstElementChild?.remove();
+            }
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        /* Communicate with backend */
+        async function sendMessage() {
+            const message = messageInput.value.trim();
+
+            if (!message || sendButton.disabled) return;
+
+            addMessage(message, "user-message");
+
+            messageInput.value = "";
+            sendButton.disabled = true;
+            sendButton.textContent = "Sending...";
+
+            try {
+                const response = await fetch(
+                    "https://first-agent.ethiodeploy.app/chat",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            message: message,
+                            session_id: sessionId
+                        })
+                    }
+                );
+
+                let data = null;
+                try {
+                    data = await response.json();
+                } catch {
+                    // The server may return a non-JSON error response.
+                }
+
+                if (!response.ok) {
+                    const detail = typeof data?.detail === "string"
+                        ? data.detail
+                        : `The server returned HTTP ${response.status}.`;
+                    throw new Error(detail);
+                }
+
+                if (typeof data?.response !== "string") {
+                    throw new Error("The AI service returned an unexpected response.");
+                }
+
+                addMessage(data.response, "bot-message");
+
+            } catch (error) {
+                console.error("Chat error:", error);
+
+                const errorMessage = error instanceof TypeError
+                    ? "Couldn't reach Upcode. Check your connection and try again."
+                    : error.message || "Something went wrong. Please try again.";
+
+                addMessage(errorMessage, "bot-message");
+
+            } finally {
+                sendButton.disabled = false;
+                sendButton.textContent = "Send";
+            }
+        }
+
+        sendButton.addEventListener("click", sendMessage);
+
+        messageInput.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        });
+
+        /* PWA installation */
+        const installButton = document.getElementById("installButton");
+        const installStatus = document.getElementById("installStatus");
+
+        let deferredPrompt = null;
+
+        const isStandalone =
+            window.matchMedia("(display-mode: standalone)").matches ||
+            window.navigator.standalone === true;
+
+        if (isStandalone) {
+            installButton.hidden = true;
+        }
+
+        window.addEventListener("beforeinstallprompt", (event) => {
+            event.preventDefault();
+            deferredPrompt = event;
+        });
+
+        installButton.addEventListener("click", async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+
+                const choice = await deferredPrompt.userChoice;
+
+                installStatus.textContent =
+                    choice.outcome === "accepted"
+                        ? "Installation started."
+                        : "Installation cancelled.";
+
+                deferredPrompt = null;
+
+            } else {
+                const isAppleMobile = /iphone|ipad|ipod/i.test(navigator.userAgent);
+                installStatus.textContent = isAppleMobile
+                    ? "On your iPhone or iPad, tap Share, then choose 'Add to Home Screen'."
+                    : "Open your browser menu and select 'Install app' or 'Add to Home Screen'.";
+            }
+        });
+
+        window.addEventListener("appinstalled", () => {
+            installStatus.textContent = "App successfully installed.";
+            installButton.hidden = true;
+        });
+
+        /* Service worker registration */
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js")
+                    .catch(error => {
+                        console.error(
+                            "Service worker registration failed:",
+                            error
+                        );
+                    });
+            });
+        }
+    </script>
+
 </body>
 </html>
