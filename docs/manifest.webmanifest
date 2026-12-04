@@ -11,9 +11,9 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/first-agent/icons/upcode-icon.svg?v=3",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/first-agent/icons/upcode-icon.png?v=4",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
