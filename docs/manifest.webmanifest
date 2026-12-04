@@ -7,8 +7,8 @@
   "start_url": "/first-agent/",
   "scope": "/first-agent/",
   "display": "standalone",
-  "background_color": "#ffe4c4",
-  "theme_color": "#ffe4c4",
+  "background_color": "#0B1020",
+  "theme_color": "#0B1020",
   "orientation": "portrait",
   "icons": [
     {

@@ -8,7 +8,7 @@
     <title>Upcode — Personal AI Assistant</title>
 
     <!-- PWA metadata -->
-    <meta name="theme-color" content="#ffe4c4">
+    <meta name="theme-color" content="#0B1020">
     <meta name="description" content="Upcode is a hobbyist-built AI assistant by Chris.">
 
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=1">
@@ -16,325 +16,127 @@
     <link rel="manifest" href="./manifest.webmanifest">
 
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        :root {
+            color-scheme: dark;
+            --bg: #0B1020;
+            --surface: #1A2540;
+            --surface-raised: #202A45;
+            --amber: #F5B942;
+            --amber-light: #FFD479;
+            --text: #F1F3F8;
+            --muted: #AAB4C8;
+            --line: rgba(245,185,66,.22);
+            --glow: rgba(245,185,66,.12);
         }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            background-color: bisque;
-            font-family: Arial, Helvetica, sans-serif;
-
-            width: 100%;
-            min-height: 100vh;
-            min-height: 100dvh;
-
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-
-            gap: 24px;
-            padding: 24px 16px;
-
-            overflow-x: hidden;
+            width: 100%; min-height: 100vh; min-height: 100dvh;
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: flex-start; gap: 24px; padding: 32px 18px;
+            overflow-x: hidden; color: var(--text);
+            background:
+                radial-gradient(ellipse at 50% -15%, rgba(245,185,66,.13), transparent 42%),
+                radial-gradient(ellipse at 100% 65%, rgba(139,92,246,.08), transparent 38%),
+                var(--bg);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
-
-        /* Profile section */
-        .profile-card {
-            width: 100%;
-            max-width: 760px;
-            min-width: 0;
-
-            padding: 30px 24px;
-
-            border: 3px solid limegreen;
-            border-radius: 18px;
-
-            background-color: #fffaf2;
-            text-align: center;
-
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        .profile-card, .chat-card {
+            width: 100%; max-width: 760px; min-width: 0;
+            border: 1px solid var(--line); border-radius: 22px;
+            background: linear-gradient(145deg, rgba(32,42,69,.96), rgba(20,30,52,.96));
+            box-shadow: 0 18px 55px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.035);
         }
-
+        .profile-card { padding: 34px 28px; text-align: center; }
         #pic {
-            width: 120px;
-            height: 120px;
-
-            border-radius: 50%;
-            object-fit: cover;
-
-            border: 3px solid limegreen;
-            margin-bottom: 20px;
+            width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
+            border: 2px solid var(--amber); margin-bottom: 20px;
+            box-shadow: 0 0 0 7px rgba(245,185,66,.08), 0 0 32px rgba(245,185,66,.13);
         }
-
-        h1 {
-            font-size: clamp(21px, 3vw, 28px);
-            margin-bottom: 10px;
-            color: #263526;
-            overflow-wrap: anywhere;
-        }
-
-        .profession {
-            color: #55734d;
-            margin-bottom: 25px;
-        }
-
-        .details {
-            text-align: left;
-            line-height: 2;
-            overflow-wrap: anywhere;
-        }
-
-        .details strong {
-            color: #355c35;
-        }
-
-        #buttons {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 25px;
-        }
-
+        h1 { font-size: clamp(21px, 3vw, 28px); margin-bottom: 10px; color: var(--text); overflow-wrap: anywhere; letter-spacing: -.035em; }
+        .profession { color: var(--amber-light); margin-bottom: 22px; }
+        .details { text-align: left; line-height: 1.9; color: var(--muted); overflow-wrap: anywhere; }
+        .details strong { color: var(--amber); }
+        #buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
         .iconBox {
-            width: 46px;
-            height: 46px;
-
-            border: 1px solid #ccc;
-            border-radius: 10px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            transition: 0.2s;
+            width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 13px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(11,16,32,.38); transition: transform .2s ease, border-color .2s ease, background .2s ease;
         }
-
-        .iconBox:hover {
-            border-color: #888;
-            transform: translateY(-3px);
+        .iconBox:hover { border-color: var(--amber); background: var(--glow); transform: translateY(-3px); }
+        .iconBox img { width: 22px; height: 22px; }
+        .chat-card { padding: 26px; }
+        .chat-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+        .chat-card h2 { color: var(--text); font-size: clamp(21px, 3vw, 28px); letter-spacing: -.035em; }
+        #installButton, #sendButton {
+            border: 1px solid rgba(245,185,66,.42); border-radius: 12px;
+            background: linear-gradient(135deg, var(--amber-light), var(--amber));
+            color: #171B27; font-weight: 750; cursor: pointer;
+            transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
         }
-
-        .iconBox img {
-            width: 22px;
-            height: 22px;
+        #installButton { padding: 11px 16px; font-size: 14px; }
+        #installButton:hover, #sendButton:hover:not(:disabled) {
+            transform: translateY(-1px); box-shadow: 0 7px 22px rgba(245,185,66,.2); filter: brightness(1.04);
         }
-
-        /* Chat section */
-        .chat-card {
-            width: 100%;
-            max-width: 760px;
-            min-width: 0;
-
-            padding: 25px;
-
-            background: #fffaf2;
-            border: 2px solid limegreen;
-            border-radius: 18px;
-        }
-
-        .chat-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-
-            margin-bottom: 16px;
-        }
-
-        .chat-card h2 {
-            color: #263526;
-            font-size: clamp(21px, 3vw, 28px);
-        }
-
-        /* PWA install button */
-        #installButton {
-            padding: 11px 16px;
-
-            border: none;
-            border-radius: 8px;
-
-            background: limegreen;
-            color: #102010;
-
-            font-weight: bold;
-            font-size: 14px;
-
-            cursor: pointer;
-        }
-
-        #installButton:hover {
-            background: #25b825;
-        }
-
-        #installStatus {
-            color: #55734d;
-            font-size: 13px;
-            line-height: 1.5;
-            margin-bottom: 10px;
-        }
-
+        #installStatus { color: var(--muted); font-size: 13px; line-height: 1.5; margin-bottom: 10px; }
         #chatBox {
-            width: 100%;
-            height: 420px;
-            max-height: 55dvh;
-            min-height: 280px;
-
-            overflow-y: auto;
-            overflow-x: hidden;
-
-            padding: 12px;
-
-            background: #f5eadb;
-            border-radius: 10px;
-
-            margin-bottom: 12px;
+            width: 100%; height: 420px; max-height: 55dvh; min-height: 280px;
+            overflow-y: auto; overflow-x: hidden; padding: 16px;
+            background: rgba(8,13,24,.72); border: 1px solid rgba(170,180,200,.12);
+            border-radius: 16px; margin-bottom: 14px;
+            scrollbar-color: rgba(245,185,66,.35) transparent;
         }
-
         .message {
-            padding: 10px;
-            margin-bottom: 10px;
-
-            border-radius: 10px;
-            max-width: 85%;
-
-            overflow-wrap: anywhere;
-            line-height: 1.5;
+            padding: 12px 14px; margin-bottom: 12px; border-radius: 14px;
+            max-width: 86%; overflow-wrap: anywhere; line-height: 1.6;
+            border: 1px solid transparent;
         }
-
         .user-message {
-            background: #d5f5d5;
-            margin-left: auto;
+            background: linear-gradient(135deg, rgba(245,185,66,.19), rgba(245,185,66,.10));
+            border-color: rgba(245,185,66,.22); color: #FFF1D2; margin-left: auto;
+            border-bottom-right-radius: 5px;
         }
-
         .bot-message {
-            background: white;
-            margin-right: auto;
+            background: linear-gradient(145deg, rgba(32,42,69,.96), rgba(26,37,64,.9));
+            border-color: rgba(170,180,200,.12); color: var(--text); margin-right: auto;
+            border-bottom-left-radius: 5px;
         }
-
-        .bot-message p {
-            margin-bottom: 8px;
-        }
-
-        .bot-message ul,
-        .bot-message ol {
-            padding-left: 22px;
-            margin: 8px 0;
-        }
-
-        .bot-message pre {
-            max-width: 100%;
-            overflow-x: auto;
-
-            padding: 10px;
-            background: #f5eadb;
-            border-radius: 8px;
-        }
-
-        .bot-message code {
-            overflow-wrap: anywhere;
-        }
-
-        /* Message input */
+        .bot-message p { margin-bottom: 8px; }
+        .bot-message ul, .bot-message ol { padding-left: 22px; margin: 8px 0; }
+        .bot-message pre { max-width: 100%; overflow-x: auto; padding: 12px; background: #0B1020; border: 1px solid var(--line); border-radius: 10px; }
+        .bot-message code { overflow-wrap: anywhere; color: var(--amber-light); }
         .chat-input {
-            display: flex;
-            width: 100%;
-            gap: 8px;
+            display: flex; width: 100%; gap: 9px; padding: 7px;
+            border: 1px solid var(--line); border-radius: 16px;
+            background: rgba(8,13,24,.65); box-shadow: inset 0 1px 4px rgba(0,0,0,.18);
         }
-
         #messageInput {
-            flex: 1;
-            min-width: 0;
-            width: 0;
-
-            padding: 12px;
-
-            border: 1px solid #aaa;
-            border-radius: 8px;
-
-            font-size: 16px;
+            flex: 1; min-width: 0; width: 0; padding: 12px 13px;
+            border: 1px solid transparent; border-radius: 10px;
+            background: transparent; color: var(--text); font-size: 16px; outline: none;
         }
-
-        #sendButton {
-            flex-shrink: 0;
-
-            padding: 12px 20px;
-
-            border: none;
-            border-radius: 8px;
-
-            background: limegreen;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 15px;
-        }
-
-        #sendButton:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        /* Small screens */
+        #messageInput::placeholder { color: #8490A7; }
+        #messageInput:focus { border-color: rgba(245,185,66,.28); background: rgba(255,255,255,.025); }
+        #sendButton { flex-shrink: 0; padding: 12px 21px; font-size: 15px; }
+        #sendButton:disabled { opacity: .48; cursor: not-allowed; }
+        button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--amber-light); outline-offset: 3px; }
         @media (max-width: 600px) {
-            body {
-                padding: 16px 12px;
-                gap: 16px;
-            }
-
-            .profile-card {
-                padding: 24px 18px;
-            }
-
-            .chat-card {
-                padding: 18px 14px;
-            }
-
-            #pic {
-                width: 100px;
-                height: 100px;
-            }
-
-            #chatBox {
-                height: 45dvh;
-                min-height: 240px;
-                max-height: 420px;
-            }
-
-            .chat-input {
-                gap: 6px;
-            }
-
-            #sendButton {
-                padding: 12px 14px;
-            }
+            body { padding: 18px 12px; gap: 16px; }
+            .profile-card { padding: 26px 18px; border-radius: 18px; }
+            .chat-card { padding: 19px 14px; border-radius: 18px; }
+            #pic { width: 96px; height: 96px; }
+            #chatBox { height: 45dvh; min-height: 240px; max-height: 420px; padding: 12px; }
+            .chat-input { gap: 5px; padding: 5px; }
+            #sendButton { padding: 12px 15px; }
         }
-
-        /* Very narrow screens */
         @media (max-width: 380px) {
-            body {
-                padding: 12px 8px;
-            }
-
-            .profile-card {
-                padding: 20px 14px;
-            }
-
-            .chat-card {
-                padding: 15px 10px;
-            }
-
-            .chat-header {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            #sendButton {
-                padding: 12px 10px;
-            }
+            body { padding: 12px 8px; }
+            .profile-card { padding: 21px 14px; }
+            .chat-card { padding: 15px 10px; }
+            .chat-header { align-items: flex-start; flex-direction: column; }
+            #sendButton { padding: 12px 11px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
         }
     </style>
 </head>
