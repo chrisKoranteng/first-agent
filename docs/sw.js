@@ -1,4 +1,4 @@
-const CACHE_NAME = "upcode-pwa-v9";
+const CACHE_NAME = "upcode-pwa-v10";
 
 const APP_SHELL = [
     "./",
