@@ -40,6 +40,7 @@ first-agent/
 7. `scoreword()` — calculates a score based on word length and repeated letters.
 8. `sortAscending()` — sorts characters by Unicode value.
 9. `daysToDeadline()` — calculates the time remaining until a date.
+10. `isPalindrome()` — checks whether a word or phrase reads the same forwards and backwards, ignoring spaces and letter case.
 
 These are small demonstration utilities, not a claim that Upcode is a general-purpose coding or execution environment.
 
