@@ -1,8 +1,9 @@
-const CACHE_NAME = "upcode-pwa-v8";
+const CACHE_NAME = "upcode-pwa-v9";
 
 const APP_SHELL = [
     "./",
     "./index.html",
+    "./app.js",
     "./manifest.webmanifest",
     "./profile.png",
     "./gmail.svg",
