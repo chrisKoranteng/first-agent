@@ -350,6 +350,40 @@ def daysToDeadline(submission_day: str) ->dict:
 
 
 
+def isPalindrome(word: str) -> dict:
+    """Check whether a word or phrase reads the same forwards and backwards.
+
+    The check is case-insensitive and ignores spaces. Inputs containing one
+    or fewer characters after cleaning are reported as invalid.
+
+    Args:
+        word (str): Word or phrase to check.
+
+    Returns:
+        dict: Original input, cleaned input, palindrome result and a message.
+    """
+    cleaned = word.replace(" ", "").lower().strip()
+
+    if len(cleaned) <= 1:
+        return {
+            "word": word,
+            "cleaned_word": cleaned,
+            "is_palindrome": None,
+            "message": "Input must be more than one character.",
+        }
+
+    result = cleaned == cleaned[::-1]
+    return {
+        "word": word,
+        "cleaned_word": cleaned,
+        "is_palindrome": result,
+        "message": (
+            "This is a palindrome." if result
+            else "This is not a palindrome."
+        ),
+    }
+
+
 # Register the custom functions as Gemini tools
 agent_tools = [
     alxValue,
@@ -360,7 +394,8 @@ agent_tools = [
     isBalanced,
     scoreword,
     sortAscending,
-    daysToDeadline
+    daysToDeadline,
+    isPalindrome
 ]
 
 # Keep conversations separate and serialize turns within each browser session.
