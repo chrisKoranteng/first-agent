@@ -58,7 +58,7 @@ These are small demonstration utilities, not a claim that Upcode is a general-pu
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/ckkoranteng16-spec/first-agent.git
+git clone https://github.com/chrisKoranteng/first-agent.git
 cd first-agent
 ```
 
@@ -141,8 +141,8 @@ The security and reliability hardening of this project was carried out with AI a
 
 ## Deployment
 
-- Frontend: [GitHub Pages](https://ckkoranteng16-spec.github.io/first-agent/)
-- Source code: [GitHub repository](https://github.com/ckkoranteng16-spec/first-agent)
+- Frontend: [GitHub Pages](https://chrisKoranteng.github.io/first-agent/)
+- Source code: [GitHub repository](https://github.com/chrisKoranteng/first-agent)
 - Backend: hosted separately and accessed by the frontend through the `/chat` API endpoint.
 
 The frontend and backend are deployed independently. Changes under `docs/` require a frontend deployment; changes under `backend/` require a backend redeployment.
