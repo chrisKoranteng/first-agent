@@ -160,7 +160,7 @@
         <p class="profession">Computer Science Student</p>
 
         <div class="details">
-            <p><strong>GitHub:</strong> Phantom</p>
+            <p><strong>GitHub:</strong> chrisKoranteng</p>
             <p><strong>Hobbies:</strong> Gaming, Coding, Reading Novels, Watching Anime</p>
         </div>
 
@@ -176,7 +176,7 @@
 
             <a
                 class="iconBox"
-                href="https://github.com/ckkoranteng16-spec"
+                href="https://github.com/chrisKoranteng"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
@@ -220,24 +220,23 @@
         </div>
 
         <div class="chat-input">
-
             <input
-                type="te    <!-- Markdown rendering libraries; messages remain safe text if these fail to load. -->
+                type="text"
+                id="messageInput"
+                name="message"
+                placeholder="Message Upcode…"
+                autocomplete="off"
+                maxlength="4000"
+                aria-label="Message Upcode"
+            >
+            <button id="sendButton" type="button">Send</button>
+        </div>
+    </section>
+
+    <!-- Markdown rendering libraries; messages remain safe text if these fail to load. -->
     <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
-    <script src="./app.js?v=20261211-jsfix1" defer></script>
-
-> {
-                navigator.serviceWorker.register("./sw.js")
-                    .catch(error => {
-                        console.error(
-                            "Service worker registration failed:",
-                            error
-                        );
-                    });
-            });
-        }
-    </script>
+    <script src="./app.js?v=20261211-repair1" defer></script>
 
 </body>
 </html>
