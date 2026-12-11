@@ -168,3 +168,20 @@ def test_active_sessions_are_not_evicted(monkeypatch):
         agent.trim_chat_sessions()
         assert len(agent.chat_sessions) == agent.MAX_CHAT_SESSIONS
         assert "new-active-session" not in agent.chat_sessions
+
+
+@pytest.mark.parametrize(
+    ("word", "expected"),
+    [
+        ("Racecar", True),
+        ("never odd or even", True),
+        ("hello", False),
+        ("A", None),
+        ("", None),
+    ],
+)
+def test_is_palindrome(word, expected):
+    result = agent.isPalindrome(word)
+    assert result["is_palindrome"] is expected
+    if expected is None:
+        assert result["message"] == "Input must be more than one character."
