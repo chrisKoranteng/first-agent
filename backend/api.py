@@ -27,7 +27,7 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://ckkoranteng16-spec.github.io",
+        "https://chriskoranteng.github.io",,
         "http://localhost:5500",
         "http://127.0.0.1:5500",
         "http://localhost:8000",
