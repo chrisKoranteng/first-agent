@@ -2,18 +2,24 @@
   "id": "/first-agent/",
   "name": "Upcode",
   "short_name": "Upcode",
-  "description": "A hobbyist-built AI assistant by Chris.",
+  "description": "A personal AI assistant and developer workspace.",
   "start_url": "/first-agent/",
   "scope": "/first-agent/",
   "display": "standalone",
-  "background_color": "#2B1B14",
-  "theme_color": "#2B1B14",
+  "background_color": "#080D18",
+  "theme_color": "#080D18",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/first-agent/icons/upcode-icon.png?v=4",
-      "sizes": "512x512",
+      "src": "/first-agent/favicon-64.png?v=1",
+      "sizes": "64x64",
       "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/first-agent/icons/upcode-app-icon.svg?v=1",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
