@@ -10,7 +10,9 @@ const APP_SHELL = [
     "./github.svg",
     "./linkedin.svg",
     "./icons/upcode-app-icon.svg",
-    "./icons/upcode-mark.svg"
+    "./icons/upcode-mark.svg",
+    "./favicon-32.png",
+    "./favicon-64.png"
 ];
 
 // Install the new app shell without taking control until activation.
