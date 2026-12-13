@@ -11,6 +11,12 @@
   "orientation": "portrait",
   "icons": [
     {
+      "src": "/first-agent/favicon-64.png?v=1",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "/first-agent/icons/upcode-app-icon.svg?v=1",
       "sizes": "any",
       "type": "image/svg+xml",
