@@ -1,4 +1,4 @@
-const CACHE_NAME = "upcode-pwa-v10";
+const CACHE_NAME = "upcode-pwa-v11";
 
 const APP_SHELL = [
     "./",
@@ -9,7 +9,8 @@ const APP_SHELL = [
     "./gmail.svg",
     "./github.svg",
     "./linkedin.svg",
-    "./icons/upcode-icon.png"
+    "./icons/upcode-app-icon.svg",
+    "./icons/upcode-mark.svg"
 ];
 
 // Install the new app shell without taking control until activation.
