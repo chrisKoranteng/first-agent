@@ -8,13 +8,13 @@
     <title>Upcode — AI Developer Workspace</title>
 
     <!-- PWA metadata -->
-    <meta name="theme-color" content="#080D18">
+    <meta name="theme-color" content="#F3EBDD" id="themeColorMeta">
     <meta name="description" content="Upcode is a focused AI developer workspace for questions, ideas and code.">
 
-    <link rel="icon" type="image/svg+xml" href="./icons/upcode-app-icon.svg?v=2">
-    <link rel="alternate icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=2">
+    <link rel="icon" type="image/svg+xml" href="./icons/upcode-app-icon.svg?v=3">
     
-    <link rel="apple-touch-icon" sizes="64x64" href="./favicon-64.png?v=2">
+    
+    
     <link rel="manifest" href="./manifest.webmanifest">
 
     <style>
@@ -23,12 +23,12 @@
             --bg: #080D18;
             --surface: #111827;
             --surface-raised: #171F2D;
-            --amber: #D4A52C;
-            --amber-light: #F1C65B;
+            --amber: #A9533D;
+            --amber-light: #D18468;
             --text: #F4F6FA;
             --muted: #AAB3C2;
-            --line: rgba(212,165,44,.22);
-            --glow: rgba(212,165,44,.10);
+            --line: rgba(169,83,61,.22);
+            --glow: rgba(169,83,61,.10);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -37,7 +37,7 @@
             justify-content: flex-start; gap: 24px; padding: 32px 18px;
             overflow-x: hidden; color: var(--text);
             background:
-                radial-gradient(ellipse at 50% -15%, rgba(212,165,44,.10), transparent 42%),
+                radial-gradient(ellipse at 50% -15%, rgba(169,83,61,.10), transparent 42%),
                 radial-gradient(ellipse at 100% 65%, rgba(170,179,194,.035), transparent 38%),
                 var(--bg);
             font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -52,7 +52,7 @@
         #pic {
             width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
             border: 2px solid var(--amber); margin-bottom: 20px;
-            box-shadow: 0 0 0 7px rgba(212,165,44,.10), 0 0 32px rgba(212,165,44,.12);
+            box-shadow: 0 0 0 7px rgba(169,83,61,.10), 0 0 32px rgba(169,83,61,.12);
         }
         h1 { font-size: clamp(21px, 3vw, 28px); margin-bottom: 10px; color: var(--text); overflow-wrap: anywhere; letter-spacing: -.035em; }
         .profession { color: var(--amber-light); margin-bottom: 22px; }
@@ -72,14 +72,14 @@
         .chat-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
         .chat-card h2 { color: var(--text); font-size: clamp(21px, 3vw, 28px); letter-spacing: -.035em; }
         #installButton, #sendButton {
-            border: 1px solid rgba(212,165,44,.48); border-radius: 12px;
+            border: 1px solid rgba(169,83,61,.48); border-radius: 12px;
             background: linear-gradient(135deg, var(--amber-light), var(--amber));
             color: #080D18; font-weight: 750; cursor: pointer;
             transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
         }
         #installButton { padding: 11px 16px; font-size: 14px; }
         #installButton:hover, #sendButton:hover:not(:disabled) {
-            transform: translateY(-1px); box-shadow: 0 7px 22px rgba(212,165,44,.20); filter: brightness(1.04);
+            transform: translateY(-1px); box-shadow: 0 7px 22px rgba(169,83,61,.20); filter: brightness(1.04);
         }
         #installStatus { color: var(--muted); font-size: 13px; line-height: 1.5; margin-bottom: 10px; }
         #connectionStatus { color: var(--muted); font-size: 13px; line-height: 1.5; margin: -4px 0 12px; }
@@ -88,9 +88,9 @@
         #chatBox {
             width: 100%; height: 420px; max-height: 55dvh; min-height: 280px;
             overflow-y: auto; overflow-x: hidden; padding: 16px;
-            background: rgba(8,13,24,.82); border: 1px solid rgba(212,165,44,.16);
+            background: rgba(8,13,24,.82); border: 1px solid rgba(169,83,61,.16);
             border-radius: 16px; margin-bottom: 14px;
-            scrollbar-color: rgba(212,165,44,.34) transparent;
+            scrollbar-color: rgba(169,83,61,.34) transparent;
         }
         .message {
             padding: 12px 14px; margin-bottom: 12px; border-radius: 14px;
@@ -98,13 +98,13 @@
             border: 1px solid transparent;
         }
         .user-message {
-            background: linear-gradient(135deg, rgba(212,165,44,.16), rgba(212,165,44,.08));
-            border-color: rgba(212,165,44,.20); color: #F8E9BD; margin-left: auto;
+            background: linear-gradient(135deg, rgba(169,83,61,.16), rgba(169,83,61,.08));
+            border-color: rgba(169,83,61,.20); color: #F8E9BD; margin-left: auto;
             border-bottom-right-radius: 5px;
         }
         .bot-message {
             background: linear-gradient(145deg, rgba(23,31,45,.96), rgba(17,24,39,.94));
-            border-color: rgba(212,165,44,.16); color: var(--text); margin-right: auto;
+            border-color: rgba(169,83,61,.16); color: var(--text); margin-right: auto;
             border-bottom-left-radius: 5px;
         }
         .bot-message p { margin-bottom: 8px; }
@@ -122,7 +122,7 @@
             background: transparent; color: var(--text); font-size: 16px; outline: none;
         }
         #messageInput::placeholder { color: #8994A6; }
-        #messageInput:focus { border-color: rgba(212,165,44,.30); background: rgba(255,255,255,.025); }
+        #messageInput:focus { border-color: rgba(169,83,61,.30); background: rgba(255,255,255,.025); }
         #sendButton { flex-shrink: 0; padding: 12px 21px; font-size: 15px; }
         #sendButton:disabled { opacity: .48; cursor: not-allowed; }
         button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--amber-light); outline-offset: 3px; }
@@ -156,8 +156,8 @@
 .brand-copy p{margin-top:5px;color:var(--muted);font-size:12px;line-height:1.5}
 .brand-lockup img{width:42px;height:42px;object-fit:contain;border-radius:11px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .prompt-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 13px}
-.prompt-chip{min-height:36px;padding:8px 12px;border:1px solid rgba(212,165,44,.22);border-radius:999px;background:rgba(212,165,44,.055);color:var(--muted);font:500 12px/1.2 Inter,ui-sans-serif,sans-serif;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
-.prompt-chip:hover{border-color:var(--amber);background:rgba(212,165,44,.12);color:var(--text);transform:translateY(-1px)}
+.prompt-chip{min-height:36px;padding:8px 12px;border:1px solid rgba(169,83,61,.22);border-radius:999px;background:rgba(169,83,61,.055);color:var(--muted);font:500 12px/1.2 Inter,ui-sans-serif,sans-serif;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.prompt-chip:hover{border-color:var(--amber);background:rgba(169,83,61,.12);color:var(--text);transform:translateY(-1px)}
 .prompt-chip:focus-visible{outline:2px solid var(--amber-light);outline-offset:3px}
 #chatBox{scroll-behavior:smooth;overscroll-behavior:contain;scrollbar-width:thin}
 .message{animation:messageIn .22s ease both}
@@ -177,7 +177,7 @@ button:disabled{cursor:wait}
 @media(prefers-reduced-motion:reduce){.message,.typing-dots i{animation:none!important}.prompt-chip,.skip-link{transition:none!important}#chatBox{scroll-behavior:auto}}
         
         /* Upcode workspace: focused desktop layout, compact identity rail, generous chat canvas. */
-        body{min-height:100vh;min-height:100dvh;display:block;padding:clamp(16px,3vw,38px);background:radial-gradient(ellipse at 12% 0%,rgba(212,165,44,.11),transparent 35%),radial-gradient(ellipse at 90% 100%,rgba(75,103,145,.10),transparent 34%),var(--bg)}
+        body{min-height:100vh;min-height:100dvh;display:block;padding:clamp(16px,3vw,38px);background:radial-gradient(ellipse at 12% 0%,rgba(169,83,61,.11),transparent 35%),radial-gradient(ellipse at 90% 100%,rgba(75,103,145,.10),transparent 34%),var(--bg)}
         .app-shell{width:min(1240px,100%);min-height:calc(100dvh - clamp(32px,6vw,76px));margin:0 auto;display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);align-items:stretch;gap:18px}
         .profile-card{width:auto;max-width:none;min-width:0;align-self:start;position:sticky;top:24px;padding:26px 22px;border-radius:20px;text-align:left;background:linear-gradient(155deg,rgba(23,31,45,.96),rgba(8,13,24,.96))}
         #pic{width:76px;height:76px;margin-bottom:18px}
@@ -188,17 +188,17 @@ button:disabled{cursor:wait}
         .chat-card{width:auto;max-width:none;min-width:0;min-height:calc(100dvh - clamp(32px,6vw,76px));padding:clamp(18px,2.5vw,30px);display:flex;flex-direction:column;border-radius:22px}
         .chat-header{margin-bottom:18px}
         .brand-copy p{max-width:420px}
-        #chatBox{height:auto;min-height:360px;max-height:none;flex:1;margin-bottom:16px;padding:clamp(14px,2vw,22px);background:radial-gradient(ellipse at 50% 0%,rgba(212,165,44,.035),transparent 55%),rgba(8,13,24,.72)}
+        #chatBox{height:auto;min-height:360px;max-height:none;flex:1;margin-bottom:16px;padding:clamp(14px,2vw,22px);background:radial-gradient(ellipse at 50% 0%,rgba(169,83,61,.035),transparent 55%),rgba(8,13,24,.72)}
         .welcome-panel{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 18px}
         .welcome-eyebrow{color:var(--amber);font-size:10px;font-weight:800;letter-spacing:.19em}
         .welcome-panel h3{max-width:520px;margin:16px 0 10px;font-size:clamp(25px,4vw,38px);line-height:1.12;letter-spacing:-.045em}
         .welcome-panel p{max-width:430px;color:var(--muted);font-size:14px;line-height:1.75}
         .welcome-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
-        .welcome-tags span{padding:7px 11px;border:1px solid rgba(212,165,44,.18);border-radius:999px;color:#C7BDA7;background:rgba(212,165,44,.045);font-size:11px}
+        .welcome-tags span{padding:7px 11px;border:1px solid rgba(169,83,61,.18);border-radius:999px;color:#C7BDA7;background:rgba(169,83,61,.045);font-size:11px}
         .privacy-note{margin:8px 4px 0;color:#788496;font-size:11px;line-height:1.55}
         .message-actions{display:flex;justify-content:flex-end;margin-top:9px}
-        .copy-response{border:1px solid rgba(212,165,44,.2);border-radius:8px;background:rgba(8,13,24,.55);color:var(--muted);padding:6px 9px;font:600 11px/1.2 Inter,ui-sans-serif,sans-serif;cursor:pointer}
-        .copy-response:hover{border-color:var(--amber);color:var(--text);background:rgba(212,165,44,.08)}
+        .copy-response{border:1px solid rgba(169,83,61,.2);border-radius:8px;background:rgba(8,13,24,.55);color:var(--muted);padding:6px 9px;font:600 11px/1.2 Inter,ui-sans-serif,sans-serif;cursor:pointer}
+        .copy-response:hover{border-color:var(--amber);color:var(--text);background:rgba(169,83,61,.08)}
         .copy-response:focus-visible{outline:2px solid var(--amber-light);outline-offset:3px}
         .bot-message{max-width:min(88%,760px);padding:15px 17px}
         .user-message{max-width:min(82%,650px);padding:13px 16px}
@@ -228,6 +228,82 @@ button:disabled{cursor:wait}
           .composer-hint,.privacy-note{font-size:10px}
         }
         @media(prefers-reduced-motion:reduce){.welcome-panel *{animation:none!important;transition:none!important}}
+
+    
+        /* Earth & Architecture design system */
+        :root {
+          color-scheme: light;
+          --bg:#F3EBDD; --surface:#E5D5BD; --surface-raised:#FAF6EF;
+          --accent:#A9533D; --accent-rgb:169,83,61; --accent-soft:#F0DED4;
+          --sage:#657454; --text:#30231E; --muted:#69584C;
+          --line:#D3C1A9; --glow:rgba(169,83,61,.10);
+          --amber:var(--accent); --amber-light:var(--accent);
+        }
+        :root[data-theme="dark"] {
+          color-scheme:dark;
+          --bg:#1D1714; --surface:#29201B; --surface-raised:#352821;
+          --accent:#D18468; --accent-rgb:209,132,104; --accent-soft:#493027;
+          --sage:#A3AD8F; --text:#F3EBDD; --muted:#C8B9A8;
+          --line:#514035; --glow:rgba(209,132,104,.12);
+          --amber:var(--accent); --amber-light:var(--accent);
+        }
+        body {
+          color:var(--text);
+          background:radial-gradient(ellipse at 12% 0%,rgba(var(--accent-rgb),.11),transparent 35%),
+            radial-gradient(ellipse at 90% 100%,rgba(120,131,106,.10),transparent 34%),var(--bg);
+        }
+        .profile-card,.chat-card {
+          border-color:var(--line);
+          background:linear-gradient(150deg,var(--surface-raised),var(--surface));
+          box-shadow:0 18px 55px rgba(48,35,30,.10),inset 0 1px 0 rgba(255,255,255,.35);
+        }
+        :root[data-theme="dark"] .profile-card,:root[data-theme="dark"] .chat-card {
+          background:linear-gradient(150deg,#352821,#241B17);
+          box-shadow:0 18px 55px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035);
+        }
+        #pic {border-color:var(--accent);box-shadow:0 0 0 7px rgba(var(--accent-rgb),.10),0 0 30px rgba(var(--accent-rgb),.13)}
+        .profession,.welcome-eyebrow {color:var(--accent)}
+        .details strong {color:var(--accent)}
+        .iconBox {border-color:var(--line);background:var(--surface)}
+        .iconBox:hover {border-color:var(--accent);background:var(--glow)}
+        .chat-card:before {background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+        #installButton,#sendButton {
+          border-color:var(--accent);background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 82%,#6B392D));
+          color:#FFF9F3;
+        }
+        :root[data-theme="dark"] #installButton,:root[data-theme="dark"] #sendButton {color:#211713}
+        #installButton:hover,#sendButton:hover:not(:disabled) {box-shadow:0 7px 22px rgba(var(--accent-rgb),.22)}
+        #connectionStatus[data-state="online"] {color:var(--sage)}
+        #connectionStatus[data-state="offline"] {color:var(--accent)}
+        #chatBox {background:var(--surface-raised);border-color:var(--line);scrollbar-color:rgba(var(--accent-rgb),.4) transparent}
+        :root[data-theme="dark"] #chatBox {background:radial-gradient(ellipse at 50% 0%,rgba(var(--accent-rgb),.055),transparent 55%),#241B17}
+        .user-message {background:rgba(var(--accent-rgb),.12);border-color:rgba(var(--accent-rgb),.24);color:var(--text)}
+        .bot-message {background:var(--surface);border-color:var(--line);color:var(--text)}
+        .bot-message pre {background:#30231E;border-color:var(--line);color:#F3EBDD}
+        .bot-message code {color:var(--accent)}
+        .chat-input {border-color:var(--line);background:var(--surface-raised);box-shadow:inset 0 1px 4px rgba(48,35,30,.08)}
+        #messageInput {color:var(--text)}
+        #messageInput::placeholder {color:var(--muted)}
+        #messageInput:focus {border-color:rgba(var(--accent-rgb),.42);background:var(--glow)}
+        button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+        .prompt-chip {border-color:var(--line);background:var(--glow);color:var(--muted)}
+        .prompt-chip:hover {border-color:var(--accent);background:rgba(var(--accent-rgb),.14);color:var(--text)}
+        .typing-dots i {background:var(--accent)}
+        .composer-hint,.privacy-note {color:var(--muted)}
+        .welcome-tags span {border-color:var(--line);color:var(--sage);background:rgba(120,131,106,.09)}
+        .copy-response {border-color:var(--line);background:var(--surface-raised);color:var(--muted)}
+        .copy-response:hover {border-color:var(--accent);color:var(--text);background:var(--glow)}
+        .header-actions {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+        .theme-toggle {
+          min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+          padding:9px 13px;border:1px solid var(--line);border-radius:12px;
+          background:var(--surface);color:var(--text);font:650 13px/1 Inter,ui-sans-serif,sans-serif;cursor:pointer;
+          transition:background .18s ease,border-color .18s ease,transform .18s ease;
+        }
+        .theme-toggle:hover {border-color:var(--accent);background:var(--glow);transform:translateY(-1px)}
+        .theme-icon {font-size:17px;color:var(--accent)}
+        @media(max-width:600px){.header-actions{width:100%}.header-actions button{flex:1}}
+        @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
 
     </style>
 </head>
@@ -297,7 +373,7 @@ button:disabled{cursor:wait}
                 <div class="brand-copy"><h2>Chat with Upcode</h2><p>Your AI workspace for questions, ideas and code.</p></div>
             </div>
 
-            <button id="installButton" type="button">
+            <div class="header-actions"><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button><button id="installButton" type="button">
                 Install Upcode
             </button>
         </div>
@@ -337,7 +413,7 @@ button:disabled{cursor:wait}
     <!-- Markdown rendering libraries; messages remain safe text if these fail to load. -->
     <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
-    <script src="./app.js?v=workspace-ux2" defer></script>
+    <script src="./app.js?v=earth-architecture1" defer></script>
 
 </body>
 </html>

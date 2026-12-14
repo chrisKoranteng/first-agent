@@ -18,6 +18,37 @@
         return;
     }
 
+    // Theme preference: light by default, with an explicit persistent toggle.
+    const themeToggle = document.getElementById("themeToggle");
+    const themeColorMeta = document.getElementById("themeColorMeta");
+    const themeStorageKey = "upcode-theme";
+    function applyTheme(theme) {
+        const selected = theme === "dark" ? "dark" : "light";
+        document.documentElement.dataset.theme = selected;
+        if (themeColorMeta) themeColorMeta.setAttribute("content", selected === "dark" ? "#1D1714" : "#F3EBDD");
+        if (themeToggle) {
+            const dark = selected === "dark";
+            themeToggle.setAttribute("aria-pressed", String(dark));
+            themeToggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+            themeToggle.innerHTML = '<span class="theme-icon" aria-hidden="true">' + (dark ? '☀' : '☾') + '</span><span class="theme-label">' + (dark ? 'Light mode' : 'Dark mode') + '</span>';
+        }
+    }
+    let savedTheme = "light";
+    try {
+        const preference = localStorage.getItem(themeStorageKey);
+        if (preference === "dark" || preference === "light") savedTheme = preference;
+    } catch (error) {
+        console.warn("Theme preference storage unavailable; using light mode.", error);
+    }
+    applyTheme(savedTheme);
+    themeToggle?.addEventListener("click", () => {
+        const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
+        try { localStorage.setItem(themeStorageKey, nextTheme); } catch (error) {
+            console.warn("Could not save theme preference.", error);
+        }
+    });
+
     function setConnectionStatus(message, state) {
         if (!connectionStatus) return;
         connectionStatus.textContent = message;
