@@ -11,9 +11,10 @@
     <meta name="theme-color" content="#080D18">
     <meta name="description" content="Upcode is a personal AI assistant and developer workspace.">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=1">
-    <link rel="icon" type="image/svg+xml" href="./icons/upcode-app-icon.svg?v=1">
-    <link rel="apple-touch-icon" sizes="64x64" href="./favicon-64.png?v=1">
+    <link rel="icon" type="image/svg+xml" href="./icons/upcode-app-icon.svg?v=2">
+    <link rel="alternate icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=2">
+    
+    <link rel="apple-touch-icon" sizes="64x64" href="./favicon-64.png?v=2">
     <link rel="manifest" href="./manifest.webmanifest">
 
     <style>
@@ -145,13 +146,43 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
         }
+
+/* Workspace UX refinement */
+.skip-link{position:fixed;z-index:1000;top:10px;left:10px;padding:12px 16px;border:1px solid var(--amber);border-radius:10px;background:var(--surface);color:var(--text);transform:translateY(-160%);transition:transform .2s ease}
+.skip-link:focus{transform:translateY(0)}
+.chat-card{position:relative;overflow:hidden}
+.chat-card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--amber),transparent);opacity:.75}
+.brand-copy{min-width:0}
+.brand-copy p{margin-top:5px;color:var(--muted);font-size:12px;line-height:1.5}
+.brand-lockup img{width:42px;height:42px;object-fit:contain;border-radius:11px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.prompt-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 13px}
+.prompt-chip{min-height:36px;padding:8px 12px;border:1px solid rgba(212,165,44,.22);border-radius:999px;background:rgba(212,165,44,.055);color:var(--muted);font:500 12px/1.2 Inter,ui-sans-serif,sans-serif;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.prompt-chip:hover{border-color:var(--amber);background:rgba(212,165,44,.12);color:var(--text);transform:translateY(-1px)}
+.prompt-chip:focus-visible{outline:2px solid var(--amber-light);outline-offset:3px}
+#chatBox{scroll-behavior:smooth;overscroll-behavior:contain;scrollbar-width:thin}
+.message{animation:messageIn .22s ease both}
+@keyframes messageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.typing-message{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+.typing-dots{display:inline-flex;gap:4px;align-items:center}
+.typing-dots i{width:5px;height:5px;border-radius:50%;background:var(--amber-light);animation:typingPulse 1s ease-in-out infinite}
+.typing-dots i:nth-child(2){animation-delay:.14s}.typing-dots i:nth-child(3){animation-delay:.28s}
+@keyframes typingPulse{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.chat-input{align-items:flex-end}
+#messageInput{display:block;min-height:44px;max-height:132px;resize:none;overflow-y:auto;line-height:1.5}
+#sendButton{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#sendButton span{font-size:17px}
+.composer-hint{margin:8px 4px 0;color:#8490a2;font-size:11px;line-height:1.5}
+button:disabled{cursor:wait}
+@media(max-width:600px){.prompt-row{flex-wrap:nowrap;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:none}.prompt-row::-webkit-scrollbar{display:none}.prompt-chip{flex:0 0 auto}.brand-lockup img{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.message,.typing-dots i{animation:none!important}.prompt-chip,.skip-link{transition:none!important}#chatBox{scroll-behavior:auto}}
     </style>
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to chat</a>
 
     <!-- Profile -->
-    <main class="profile-card">
+    <main id="main-content" class="profile-card">
 
         <img
             id="pic"
@@ -207,8 +238,8 @@
 
         <div class="chat-header">
             <div class="brand-lockup">
-                <img src="./icons/upcode-mark.svg" alt="" width="36" height="36">
-                <h2>Chat with Upcode</h2>
+                <img src="./icons/upcode-app-icon.svg" alt="" width="42" height="42">
+                <div class="brand-copy"><h2>Chat with Upcode</h2><p>Your AI workspace for questions, ideas and code.</p></div>
             </div>
 
             <button id="installButton" type="button">
@@ -220,30 +251,38 @@
 
         <p id="connectionStatus" role="status" aria-live="polite">Checking Upcode connection…</p>
 
-        <div id="chatBox" aria-live="polite">
+        <div class="prompt-row" id="quickPrompts" aria-label="Suggested prompts">
+            <button class="prompt-chip" type="button" data-prompt="Explain a Python concept with a simple example.">Explain a concept</button>
+            <button class="prompt-chip" type="button" data-prompt="Help me understand and debug this code: ">Debug code</button>
+            <button class="prompt-chip" type="button" data-prompt="Break down a search or sorting algorithm step by step.">Explore an algorithm</button>
+        </div>
+
+        <div id="chatBox" role="log" aria-live="polite" aria-relevant="additions text">
             <div class="message bot-message">
-                Hello! I'm Upcode, Chris's AI assistant. How can I help?
+                Hello! I’m Upcode. Ask me a question, explore an idea, or work through a coding problem.
             </div>
         </div>
 
         <div class="chat-input">
-            <input
-                type="text"
+            <textarea
                 id="messageInput"
                 name="message"
                 placeholder="Message Upcode…"
                 autocomplete="off"
                 maxlength="4000"
+                rows="1"
                 aria-label="Message Upcode"
-            >
-            <button id="sendButton" type="button">Send</button>
+                aria-describedby="composerHint"
+            ></textarea>
+            <button id="sendButton" type="button" aria-label="Send message">Send <span aria-hidden="true">↗</span></button>
         </div>
+        <p class="composer-hint" id="composerHint">Enter to send <span aria-hidden="true">·</span> Shift + Enter for a new line</p>
     </section>
 
     <!-- Markdown rendering libraries; messages remain safe text if these fail to load. -->
     <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
-    <script src="./app.js?v=20261211-repair1" defer></script>
+    <script src="./app.js?v=20261214-ux1" defer></script>
 
 </body>
 </html>
