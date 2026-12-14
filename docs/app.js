@@ -76,6 +76,26 @@
             element.textContent = String(message);
         }
 
+        if (className === "bot-message") {
+            const actions = document.createElement("div");
+            actions.className = "message-actions";
+            const copyButton = document.createElement("button");
+            copyButton.type = "button";
+            copyButton.className = "copy-response";
+            copyButton.textContent = "Copy response";
+            copyButton.setAttribute("aria-label", "Copy Upcode response");
+            copyButton.addEventListener("click", async () => {
+                try {
+                    await navigator.clipboard.writeText(String(message));
+                    copyButton.textContent = "Copied";
+                } catch {
+                    copyButton.textContent = "Copy unavailable";
+                }
+                window.setTimeout(() => { copyButton.textContent = "Copy response"; }, 1800);
+            });
+            actions.appendChild(copyButton);
+            element.appendChild(actions);
+        }
         chatBox.appendChild(element);
         while (chatBox.children.length > MAX_VISIBLE_MESSAGES) {
             chatBox.firstElementChild?.remove();
