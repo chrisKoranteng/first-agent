@@ -1,8 +1,8 @@
 {
   "id": "/first-agent/",
-  "name": "Upcode",
+  "name": "Upcode — a little AI playground",
   "short_name": "Upcode",
-  "description": "A personal AI assistant and developer workspace.",
+  "description": "A hobbyist-built AI playground for curious minds, small experiments and the joy of making things.",
   "start_url": "/first-agent/",
   "scope": "/first-agent/",
   "display": "standalone",
@@ -11,7 +11,7 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/first-agent/icons/upcode-app-icon.svg?v=3",
+      "src": "/first-agent/icons/upcode-app-icon.svg?v=4",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
