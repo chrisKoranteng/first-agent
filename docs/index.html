@@ -8,13 +8,13 @@
     <title>Upcode — AI Developer Workspace</title>
 
     <!-- PWA metadata -->
-    <meta name="theme-color" content="#080D18">
+    <meta name="theme-color" content="#F3EBDD" id="themeColorMeta">
     <meta name="description" content="Upcode is a focused AI developer workspace for questions, ideas and code.">
 
-    <link rel="icon" type="image/svg+xml" href="./icons/upcode-app-icon.svg?v=2">
-    <link rel="alternate icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=2">
+    <link rel="icon" type="image/svg+xml" href="./icons/upcode-app-icon.svg?v=3">
     
-    <link rel="apple-touch-icon" sizes="64x64" href="./favicon-64.png?v=2">
+    
+    
     <link rel="manifest" href="./manifest.webmanifest">
 
     <style>
@@ -229,6 +229,82 @@ button:disabled{cursor:wait}
         }
         @media(prefers-reduced-motion:reduce){.welcome-panel *{animation:none!important;transition:none!important}}
 
+    
+        /* Earth & Architecture design system */
+        :root {
+          color-scheme: light;
+          --bg:#F3EBDD; --surface:#E5D5BD; --surface-raised:#FAF6EF;
+          --accent:#A9533D; --accent-rgb:169,83,61; --accent-soft:#F0DED4;
+          --sage:#657454; --text:#30231E; --muted:#69584C;
+          --line:#D3C1A9; --glow:rgba(169,83,61,.10);
+          --amber:var(--accent); --amber-light:var(--accent);
+        }
+        :root[data-theme="dark"] {
+          color-scheme:dark;
+          --bg:#1D1714; --surface:#29201B; --surface-raised:#352821;
+          --accent:#D18468; --accent-rgb:209,132,104; --accent-soft:#493027;
+          --sage:#A3AD8F; --text:#F3EBDD; --muted:#C8B9A8;
+          --line:#514035; --glow:rgba(209,132,104,.12);
+          --amber:var(--accent); --amber-light:var(--accent);
+        }
+        body {
+          color:var(--text);
+          background:radial-gradient(ellipse at 12% 0%,rgba(var(--accent-rgb),.11),transparent 35%),
+            radial-gradient(ellipse at 90% 100%,rgba(120,131,106,.10),transparent 34%),var(--bg);
+        }
+        .profile-card,.chat-card {
+          border-color:var(--line);
+          background:linear-gradient(150deg,var(--surface-raised),var(--surface));
+          box-shadow:0 18px 55px rgba(48,35,30,.10),inset 0 1px 0 rgba(255,255,255,.35);
+        }
+        :root[data-theme="dark"] .profile-card,:root[data-theme="dark"] .chat-card {
+          background:linear-gradient(150deg,#352821,#241B17);
+          box-shadow:0 18px 55px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035);
+        }
+        #pic {border-color:var(--accent);box-shadow:0 0 0 7px rgba(var(--accent-rgb),.10),0 0 30px rgba(var(--accent-rgb),.13)}
+        .profession,.welcome-eyebrow {color:var(--accent)}
+        .details strong {color:var(--accent)}
+        .iconBox {border-color:var(--line);background:var(--surface)}
+        .iconBox:hover {border-color:var(--accent);background:var(--glow)}
+        .chat-card:before {background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+        #installButton,#sendButton {
+          border-color:var(--accent);background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 82%,#6B392D));
+          color:#FFF9F3;
+        }
+        :root[data-theme="dark"] #installButton,:root[data-theme="dark"] #sendButton {color:#211713}
+        #installButton:hover,#sendButton:hover:not(:disabled) {box-shadow:0 7px 22px rgba(var(--accent-rgb),.22)}
+        #connectionStatus[data-state="online"] {color:var(--sage)}
+        #connectionStatus[data-state="offline"] {color:var(--accent)}
+        #chatBox {background:var(--surface-raised);border-color:var(--line);scrollbar-color:rgba(var(--accent-rgb),.4) transparent}
+        :root[data-theme="dark"] #chatBox {background:radial-gradient(ellipse at 50% 0%,rgba(var(--accent-rgb),.055),transparent 55%),#241B17}
+        .user-message {background:rgba(var(--accent-rgb),.12);border-color:rgba(var(--accent-rgb),.24);color:var(--text)}
+        .bot-message {background:var(--surface);border-color:var(--line);color:var(--text)}
+        .bot-message pre {background:#30231E;border-color:var(--line);color:#F3EBDD}
+        .bot-message code {color:var(--accent)}
+        .chat-input {border-color:var(--line);background:var(--surface-raised);box-shadow:inset 0 1px 4px rgba(48,35,30,.08)}
+        #messageInput {color:var(--text)}
+        #messageInput::placeholder {color:var(--muted)}
+        #messageInput:focus {border-color:rgba(var(--accent-rgb),.42);background:var(--glow)}
+        button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+        .prompt-chip {border-color:var(--line);background:var(--glow);color:var(--muted)}
+        .prompt-chip:hover {border-color:var(--accent);background:rgba(var(--accent-rgb),.14);color:var(--text)}
+        .typing-dots i {background:var(--accent)}
+        .composer-hint,.privacy-note {color:var(--muted)}
+        .welcome-tags span {border-color:var(--line);color:var(--sage);background:rgba(120,131,106,.09)}
+        .copy-response {border-color:var(--line);background:var(--surface-raised);color:var(--muted)}
+        .copy-response:hover {border-color:var(--accent);color:var(--text);background:var(--glow)}
+        .header-actions {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+        .theme-toggle {
+          min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+          padding:9px 13px;border:1px solid var(--line);border-radius:12px;
+          background:var(--surface);color:var(--text);font:650 13px/1 Inter,ui-sans-serif,sans-serif;cursor:pointer;
+          transition:background .18s ease,border-color .18s ease,transform .18s ease;
+        }
+        .theme-toggle:hover {border-color:var(--accent);background:var(--glow);transform:translateY(-1px)}
+        .theme-icon {font-size:17px;color:var(--accent)}
+        @media(max-width:600px){.header-actions{width:100%}.header-actions button{flex:1}}
+        @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
+
     </style>
 </head>
 
@@ -297,7 +373,7 @@ button:disabled{cursor:wait}
                 <div class="brand-copy"><h2>Chat with Upcode</h2><p>Your AI workspace for questions, ideas and code.</p></div>
             </div>
 
-            <button id="installButton" type="button">
+            <div class="header-actions"><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button><button id="installButton" type="button">
                 Install Upcode
             </button>
         </div>
@@ -337,7 +413,7 @@ button:disabled{cursor:wait}
     <!-- Markdown rendering libraries; messages remain safe text if these fail to load. -->
     <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
-    <script src="./app.js?v=workspace-ux2" defer></script>
+    <script src="./app.js?v=earth-architecture1" defer></script>
 
 </body>
 </html>
