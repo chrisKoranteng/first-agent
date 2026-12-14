@@ -67,6 +67,7 @@
     }
 
     function addMessage(message, className) {
+        chatBox.querySelector(".welcome-panel")?.remove();
         const element = document.createElement("div");
         element.classList.add("message", className);
 
