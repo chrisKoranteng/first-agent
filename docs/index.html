@@ -9,7 +9,7 @@
 
     <!-- PWA metadata -->
     <meta name="theme-color" content="#080D18">
-    <meta name="description" content="Upcode is a personal AI assistant and developer workspace.">
+    <meta name="description" content="Upcode is a focused AI developer workspace for questions, ideas and code.">
 
     <link rel="icon" type="image/svg+xml" href="./icons/upcode-app-icon.svg?v=2">
     <link rel="alternate icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=2">
@@ -175,13 +175,68 @@
 button:disabled{cursor:wait}
 @media(max-width:600px){.prompt-row{flex-wrap:nowrap;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:none}.prompt-row::-webkit-scrollbar{display:none}.prompt-chip{flex:0 0 auto}.brand-lockup img{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.message,.typing-dots i{animation:none!important}.prompt-chip,.skip-link{transition:none!important}#chatBox{scroll-behavior:auto}}
+        
+        /* Upcode workspace: focused desktop layout, compact identity rail, generous chat canvas. */
+        body{min-height:100vh;min-height:100dvh;display:block;padding:clamp(16px,3vw,38px);background:radial-gradient(ellipse at 12% 0%,rgba(212,165,44,.11),transparent 35%),radial-gradient(ellipse at 90% 100%,rgba(75,103,145,.10),transparent 34%),var(--bg)}
+        .app-shell{width:min(1240px,100%);min-height:calc(100dvh - clamp(32px,6vw,76px));margin:0 auto;display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);align-items:stretch;gap:18px}
+        .profile-card{width:auto;max-width:none;min-width:0;align-self:start;position:sticky;top:24px;padding:26px 22px;border-radius:20px;text-align:left;background:linear-gradient(155deg,rgba(23,31,45,.96),rgba(8,13,24,.96))}
+        #pic{width:76px;height:76px;margin-bottom:18px}
+        .profile-card h1{font-size:clamp(18px,2vw,22px);line-height:1.2}
+        .profession{font-size:13px;margin-bottom:18px}
+        .details{font-size:13px;line-height:1.8}
+        #buttons{justify-content:flex-start;margin-top:20px}
+        .chat-card{width:auto;max-width:none;min-width:0;min-height:calc(100dvh - clamp(32px,6vw,76px));padding:clamp(18px,2.5vw,30px);display:flex;flex-direction:column;border-radius:22px}
+        .chat-header{margin-bottom:18px}
+        .brand-copy p{max-width:420px}
+        #chatBox{height:auto;min-height:360px;max-height:none;flex:1;margin-bottom:16px;padding:clamp(14px,2vw,22px);background:radial-gradient(ellipse at 50% 0%,rgba(212,165,44,.035),transparent 55%),rgba(8,13,24,.72)}
+        .welcome-panel{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 18px}
+        .welcome-eyebrow{color:var(--amber);font-size:10px;font-weight:800;letter-spacing:.19em}
+        .welcome-panel h3{max-width:520px;margin:16px 0 10px;font-size:clamp(25px,4vw,38px);line-height:1.12;letter-spacing:-.045em}
+        .welcome-panel p{max-width:430px;color:var(--muted);font-size:14px;line-height:1.75}
+        .welcome-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+        .welcome-tags span{padding:7px 11px;border:1px solid rgba(212,165,44,.18);border-radius:999px;color:#C7BDA7;background:rgba(212,165,44,.045);font-size:11px}
+        .privacy-note{margin:8px 4px 0;color:#788496;font-size:11px;line-height:1.55}
+        .message-actions{display:flex;justify-content:flex-end;margin-top:9px}
+        .copy-response{border:1px solid rgba(212,165,44,.2);border-radius:8px;background:rgba(8,13,24,.55);color:var(--muted);padding:6px 9px;font:600 11px/1.2 Inter,ui-sans-serif,sans-serif;cursor:pointer}
+        .copy-response:hover{border-color:var(--amber);color:var(--text);background:rgba(212,165,44,.08)}
+        .copy-response:focus-visible{outline:2px solid var(--amber-light);outline-offset:3px}
+        .bot-message{max-width:min(88%,760px);padding:15px 17px}
+        .user-message{max-width:min(82%,650px);padding:13px 16px}
+        @media(max-width:760px){
+          body{padding:12px}
+          .app-shell{min-height:calc(100dvh - 24px);grid-template-columns:1fr;gap:12px}
+          .profile-card{position:static;display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px;align-items:center;padding:15px 16px;border-radius:16px}
+          #pic{grid-row:1/4;width:58px;height:58px;margin:0}
+          .profile-card h1{font-size:16px;margin:0 0 4px}
+          .profession{margin:0;font-size:12px}
+          .details{display:none}
+          #buttons{grid-column:2;justify-content:flex-start;gap:7px;margin:9px 0 0}
+          .iconBox{width:34px;height:34px;border-radius:10px}
+          .iconBox img{width:17px;height:17px}
+          .chat-card{min-height:calc(100dvh - 125px);padding:16px 12px;border-radius:17px}
+          #chatBox{min-height:280px;padding:12px}
+          .welcome-panel{padding:22px 8px}
+          .welcome-panel h3{font-size:27px}
+          .bot-message,.user-message{max-width:94%}
+        }
+        @media(max-width:380px){
+          .profile-card{grid-template-columns:52px minmax(0,1fr);padding:12px}
+          #pic{width:48px;height:48px}
+          .profile-card h1{font-size:14px}
+          .chat-header{align-items:flex-start}
+          #installButton{padding:9px 12px}
+          .composer-hint,.privacy-note{font-size:10px}
+        }
+        @media(prefers-reduced-motion:reduce){.welcome-panel *{animation:none!important;transition:none!important}}
+
     </style>
 </head>
 
 <body>
     <a class="skip-link" href="#chat-workspace">Skip to chat</a>
 
-    <!-- Profile -->
+    <div class="app-shell">
+    <!-- Compact creator identity rail -->
     <main id="main-content" class="profile-card">
 
         <img
@@ -258,9 +313,7 @@ button:disabled{cursor:wait}
         </div>
 
         <div id="chatBox" role="log" aria-live="polite" aria-relevant="additions text">
-            <div class="message bot-message">
-                Hello! I’m Upcode. Ask me a question, explore an idea, or work through a coding problem.
-            </div>
+            <div class="welcome-panel" id="welcomePanel"><span class="welcome-eyebrow">YOUR DEVELOPMENT SPACE</span><h3>Think it through. Build it better.</h3><p>Ask a question, bring a bug, or explore an idea. We’ll work through it one step at a time.</p><div class="welcome-tags"><span>Python</span><span>Algorithms</span><span>Problem solving</span></div></div>
         </div>
 
         <div class="chat-input">
@@ -277,12 +330,14 @@ button:disabled{cursor:wait}
             <button id="sendButton" type="button" aria-label="Send message">Send <span aria-hidden="true">↗</span></button>
         </div>
         <p class="composer-hint" id="composerHint">Enter to send <span aria-hidden="true">·</span> Shift + Enter for a new line</p>
+        <p class="privacy-note">Privacy reminder: messages are sent to Upcode’s hosted service and AI provider. Don’t share passwords, API keys or private information.</p>
     </section>
+    </div>
 
     <!-- Markdown rendering libraries; messages remain safe text if these fail to load. -->
     <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
-    <script src="./app.js?v=20261214-ux1" defer></script>
+    <script src="./app.js?v=workspace-ux2" defer></script>
 
 </body>
 </html>
