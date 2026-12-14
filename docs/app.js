@@ -11,6 +11,7 @@
     const installButton = document.getElementById("installButton");
     const installStatus = document.getElementById("installStatus");
     const connectionStatus = document.getElementById("connectionStatus");
+    let typingNode = null;
 
     if (!chatBox || !messageInput || !sendButton || !installButton) {
         console.error("Upcode could not initialise: a required page element is missing.");
@@ -43,6 +44,27 @@
     }
 
     const sessionId = getSessionId();
+
+    function setTyping(visible) {
+        if (visible && !typingNode) {
+            typingNode = document.createElement("div");
+            typingNode.className = "message bot-message typing-message";
+            typingNode.setAttribute("role", "status");
+            typingNode.setAttribute("aria-label", "Upcode is thinking");
+            const label = document.createElement("span");
+            label.textContent = "Upcode is thinking";
+            const dots = document.createElement("span");
+            dots.className = "typing-dots";
+            dots.setAttribute("aria-hidden", "true");
+            for (let i = 0; i < 3; i++) dots.appendChild(document.createElement("i"));
+            typingNode.append(label, dots);
+            chatBox.appendChild(typingNode);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        } else if (!visible && typingNode) {
+            typingNode.remove();
+            typingNode = null;
+        }
+    }
 
     function addMessage(message, className) {
         const element = document.createElement("div");
@@ -102,9 +124,12 @@
 
         addMessage(message, "user-message");
         messageInput.value = "";
+        messageInput.style.height = "auto";
         sending = true;
+        setTyping(true);
         sendButton.disabled = true;
-        sendButton.textContent = "Sending…";
+        sendButton.setAttribute("aria-busy", "true");
+        sendButton.innerHTML = 'Thinking <span aria-hidden="true">…</span>';
 
         const controller = new AbortController();
         const timeout = window.setTimeout(() => controller.abort(), API_TIMEOUT_MS);
@@ -154,13 +179,29 @@
         } finally {
             window.clearTimeout(timeout);
             sending = false;
+            setTyping(false);
             sendButton.disabled = false;
-            sendButton.textContent = "Send";
+            sendButton.removeAttribute("aria-busy");
+            sendButton.innerHTML = 'Send <span aria-hidden="true">↗</span>';
             messageInput.focus();
         }
     }
 
     sendButton.addEventListener("click", sendMessage);
+
+    document.querySelectorAll("[data-prompt]").forEach(button => {
+        button.addEventListener("click", () => {
+            if (sending) return;
+            messageInput.value = button.dataset.prompt || "";
+            messageInput.dispatchEvent(new Event("input", { bubbles: true }));
+            messageInput.focus();
+        });
+    });
+
+    messageInput.addEventListener("input", () => {
+        messageInput.style.height = "auto";
+        messageInput.style.height = Math.min(messageInput.scrollHeight, 132) + "px";
+    });
     messageInput.addEventListener("keydown", event => {
         if (event.key === "Enter" && !event.shiftKey) {
             event.preventDefault();
