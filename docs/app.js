@@ -30,7 +30,7 @@
             const dark = selected === "dark";
             themeToggle.setAttribute("aria-pressed", String(dark));
             themeToggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-            themeToggle.innerHTML = '<span class="theme-icon" aria-hidden="true">' + (dark ? '☀' : '☾') + '</span><span class="theme-label">' + (dark ? 'Light mode' : 'Dark mode') + '</span>';
+            themeToggle.innerHTML = '<span class="theme-icon" aria-hidden="true">' + (dark ? '' : '☾') + '</span><span class="theme-label">' + (dark ? 'Light mode' : 'Dark mode') + '</span>';
         }
     }
     let savedTheme = "light";
@@ -234,7 +234,7 @@
             setTyping(false);
             sendButton.disabled = false;
             sendButton.removeAttribute("aria-busy");
-            sendButton.innerHTML = 'Send <span aria-hidden="true">↗</span>';
+            sendButton.innerHTML = 'Send <span aria-hidden="true"></span>';
             messageInput.focus();
         }
     }
